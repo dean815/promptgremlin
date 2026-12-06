@@ -1,15 +1,15 @@
 {
  "version": 1,
- "built_at": "2026-12-05T14:41:07Z",
+ "built_at": "2026-12-06T14:40:52Z",
  "sources": {
   "lmarena": {
    "licence": "CC BY 4.0",
    "published": {"text": "2026-11-22", "webdev": "2026-12-04", "agent": "2026-12-04", "search": "2026-11-19", "document": "2026-11-30", "text_to_image": "2026-11-29", "image_edit": "2026-11-29", "text_to_video": "2026-11-30", "image_to_video": "2026-11-30"}
   },
-  "epoch": {"licence": "CC BY 4.0", "zip_built": "2026-12-05"},
+  "epoch": {"licence": "CC BY 4.0", "zip_built": "2026-12-06"},
   "models.dev": {"licence": "MIT"},
   "litellm": {"licence": "MIT"},
-  "openrouter": {"fetched": "2026-12-05"},
+  "openrouter": {"fetched": "2026-12-06"},
   "livebench": {"release": "20261106", "base": "https://livebench.ai/data/"}
  },
  "boards": {
