@@ -1,15 +1,15 @@
 {
  "version": 1,
- "built_at": "2026-12-06T14:40:52Z",
+ "built_at": "2026-12-07T17:30:31Z",
  "sources": {
   "lmarena": {
    "licence": "CC BY 4.0",
    "published": {"text": "2026-11-22", "webdev": "2026-12-04", "agent": "2026-12-04", "search": "2026-11-19", "document": "2026-11-30", "text_to_image": "2026-11-29", "image_edit": "2026-11-29", "text_to_video": "2026-11-30", "image_to_video": "2026-11-30"}
   },
-  "epoch": {"licence": "CC BY 4.0", "zip_built": "2026-12-06"},
+  "epoch": {"licence": "CC BY 4.0", "zip_built": "2026-12-07"},
   "models.dev": {"licence": "MIT"},
   "litellm": {"licence": "MIT"},
-  "openrouter": {"fetched": "2026-12-06"},
+  "openrouter": {"fetched": "2026-12-07"},
   "livebench": {"release": "20261106", "base": "https://livebench.ai/data/"}
  },
  "boards": {
@@ -1367,7 +1367,7 @@
     "lmarena:agent": [{"effort": null, "score": -0.0525, "lo": -0.0633, "hi": -0.0417}],
     "epoch:eci": {"score": 153.58, "lo": 151.79, "hi": 155.48}
    },
-   "price": {"in": 0.15, "out": 0.5, "from": "majority"},
+   "price": {"in": 0.1195, "out": 0.4183, "from": "models.dev"},
    "efforts": {
     "levels": [
      "low",
@@ -2580,7 +2580,7 @@
     "lmarena:agent": [{"effort": "xhigh", "score": 0.0709, "lo": 0.0508, "hi": 0.0911}],
     "epoch:eci": {"score": 159.8, "lo": 157.54, "hi": 162.25, "effort": "max"}
    },
-   "price": {"in": 1.5, "out": 4.5, "from": "majority"},
+   "price": {"in": 1.413, "out": 4.24, "from": "majority"},
    "efforts": {
     "levels": [
      "low",
