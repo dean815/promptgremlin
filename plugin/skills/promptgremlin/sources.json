@@ -63,12 +63,12 @@
           "Structure prompts with XML tags": "sha256:b1d01aa9ff218e21",
           "Give Claude a role": "sha256:e89879e5c61a55cc",
           "Long context prompting": "sha256:cd17e09a49759016",
-          "Communication style and verbosity": "sha256:29bca1f87a56b072",
+          "Communication style and verbosity": "sha256:3dd1c9eb5a38e880",
           "Control the format of responses": "sha256:f1f2857c682873c3",
           "Tool usage": "sha256:d13aff9d6b89bfd2",
           "Optimize parallel tool calling": "sha256:ca4e78e3e3a3765a",
-          "Overthinking and excessive thoroughness": "sha256:f8ef1f73d63a2230",
-          "Long-horizon reasoning and state tracking": "sha256:2922c754615115c6",
+          "Overthinking and excessive thoroughness": "sha256:96327828052ee21b",
+          "Long-horizon reasoning and state tracking": "sha256:6cb385150017cfde",
           "Balancing autonomy and safety": "sha256:25d6148c0a5c8b41",
           "Subagent orchestration": "sha256:dfb2dbeb04fae6ce",
           "Chain complex prompts": "sha256:60048ffb2f01c6a6",
@@ -102,6 +102,7 @@
           "Agentic systems",
           "Long-horizon reasoning and state tracking",
           "Balancing autonomy and safety",
+          "Payments, account numbers, and financial records",
           "Research and information gathering",
           "Subagent orchestration",
           "Chain complex prompts",
@@ -121,13 +122,13 @@
       "model-pages:claude-opus-5-5": {
         "sections": {
           "Capabilities relevant to prompting": "sha256:3e4904a4d7bd2b83",
-          "Calibrate effort": "sha256:e9df0b5b0d95f37e",
+          "Calibrate effort": "sha256:6776e05bc6496d69",
           "Prompts written for thinking disabled": "sha256:c02c87b8b2afe714",
-          "Unattended agentic runs": "sha256:8a68ee3288539b84",
-          "Safeguard refusals": "sha256:8c8d15129714af2b",
-          "User-facing progress updates": "sha256:a344d6783ed6d071",
+          "Unattended agentic runs": "sha256:a523513e5bc3d18e",
+          "Safeguard refusals": "sha256:8f62f2e239653c9a",
+          "User-facing progress updates": "sha256:4ab322aba7adb088",
           "Explore context in multiapp workflows": "sha256:5ca04be84f485994",
-          "Time signals for multiagent harnesses": "sha256:f57f380972780ae4",
+          "Time signals for multiagent harnesses": "sha256:e728b9a4b725b3d6",
           "Thinking instructions in chat system prompts": "sha256:15fba52821ff0b12",
           "Mark pasted text in user messages": "sha256:3638f7c0a47758d4",
           "Tools for complex visual inputs": "sha256:a293245e12c3b420",
@@ -178,15 +179,15 @@
       },
       "effort": {
         "sections": {
-          "Set the effort level": "sha256:cf39707602dfcb8d",
-          "How effort works": "sha256:a21337a6bd1c5afd",
-          "Recommended effort levels": "sha256:51f4b911141d9ea0",
+          "Set the effort level": "sha256:98cad022f855a622",
+          "How effort works": "sha256:c5ade17bf4a7578c",
+          "Recommended effort levels": "sha256:d3e3a36eba1075b1",
           "Effort with tool use": "sha256:6e8a58ac9e27ea4e",
-          "Effort with thinking": "sha256:a24ceae98dc91382",
-          "Change effort mid-conversation": "sha256:fecab606bc5af3a5",
-          "Best practices": "sha256:8fec0a55c6d5274c",
+          "Effort with thinking": "sha256:dfe4bcbb3a10dfdb",
+          "Change effort mid-conversation": "sha256:34f9614644386cee",
+          "Best practices": "sha256:0f36aea090496283",
           "Next steps": "sha256:4e8c3057b55f3a92",
-          "Availability": "sha256:26e3edd82f993dee"
+          "Availability": "sha256:64641804f72b74e9"
         },
         "headings": [
           "Set the effort level",
@@ -207,15 +208,15 @@
       },
       "model-pages:claude-haiku-5-5": {
         "sections": {
-          "Use effort to control thinking": "sha256:6c7e1e6b098c1c51",
-          "Accurate search results": "sha256:0e42bd8739da55b7",
+          "Use effort to control thinking": "sha256:fe4c642ead450c90",
+          "Accurate search results": "sha256:47330bebe75c04c0",
           "Use adaptive thinking with JSON output and your own tools": "sha256:3f5a983a3dd6965f",
           "Prevent early stopping in long agent prompts": "sha256:9489fd6aa29a2d2b",
           "Tell coding agents to verify their changes": "sha256:6e89b5de475c1528",
           "Mid-turn user messages": "sha256:94031834eca486de",
           "Keep chatbots to their system prompt": "sha256:1e9582570db50c94",
           "Keep reasoning out of user-facing text": "sha256:dcca6b9b14ffdb83",
-          "Safeguard refusals": "sha256:bf8f3a9f6d03280e"
+          "Safeguard refusals": "sha256:42384d2559a57404"
         },
         "headings": [
           "Use effort to control thinking",
@@ -231,15 +232,15 @@
       },
       "pricing": {
         "sections": {
-          "Model pricing": "sha256:e7fee00933eab262",
-          "Cloud platform pricing": "sha256:39126ebf1ecb58cf",
-          "Claude Platform on AWS pricing": "sha256:87e7a4c825e8d522",
-          "Claude in Microsoft Foundry pricing": "sha256:257319fee965f5cf",
-          "Feature-specific pricing": "sha256:c70b3faf198db3dd",
-          "Claude Managed Agents pricing": "sha256:c9829fea927dd826",
-          "Additional pricing considerations": "sha256:012f3ca76b9c4772",
+          "Model pricing": "sha256:3e273d67b09b966a",
+          "Cloud platform pricing": "sha256:b2f7773e11f7df15",
+          "Claude Platform on AWS pricing": "sha256:7c717610605d7459",
+          "Claude in Microsoft Foundry pricing": "sha256:1126d6be09b90de1",
+          "Feature-specific pricing": "sha256:cbf5f8ae72494a8b",
+          "Claude Managed Agents pricing": "sha256:88065020710379f4",
+          "Additional pricing considerations": "sha256:5a701b8e31caef26",
           "Billing and payment": "sha256:6c5c5d4dcf1c4b14",
-          "Frequently asked questions": "sha256:87bc647c8b8126da"
+          "Frequently asked questions": "sha256:8b95d1ed9f7b382c"
         },
         "headings": [
           "Model pricing",
@@ -276,15 +277,15 @@
       },
       "model-pages:claude-fable-5-2": {
         "sections": {
-          "Calibrate effort": "sha256:1c4331d152ad2c2c",
+          "Calibrate effort": "sha256:4e97b1376565e38d",
           "Finish the whole task": "sha256:4aa45b79b4449ef0",
-          "Say who owns the code": "sha256:beb232fecfd5fb5e",
-          "Keep users informed during long turns": "sha256:f96108761f303edc",
+          "Say who owns the code": "sha256:7aace3194a1ed4c0",
+          "Keep users informed during long turns": "sha256:dbaa95299affd520",
           "Set expectations for subagents": "sha256:45c9d6db94b89a47",
           "Keep caution from piling up": "sha256:d15075cb5e61f5e7",
-          "Review prompts and harnesses designed for earlier models": "sha256:635aded4744f7f64",
+          "Review prompts and harnesses designed for earlier models": "sha256:543c52fd2e3b349f",
           "Make reports easy to follow": "sha256:991800c4b4149e98",
-          "Safeguard refusals": "sha256:385045c107bb9fa9",
+          "Safeguard refusals": "sha256:b17316c9d28732cb",
           "Where to start": "sha256:d055d8f45051e4c4"
         },
         "headings": [
@@ -342,21 +343,38 @@
         "watch": [
           "##"
         ]
+      },
+      "gpt-6-guide": {
+        "url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md",
+        "format": "md"
+      },
+      "gpt-6-2-guide": {
+        "url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md",
+        "format": "md"
+      },
+      "effort": {
+        "url": "https://developers.openai.com/api/docs/guides/reasoning.md",
+        "format": "md",
+        "watch": [
+          "Reasoning effort",
+          "Reasoning mode",
+          "Change reasoning mid-conversation"
+        ]
       }
     },
     "fingerprints": {
       "prompt-engineering": {
         "sections": {
-          "Choosing a model": "sha256:9e9201752807973e",
-          "Prompt engineering": "sha256:528dab1592ed8aa3",
-          "Message roles and instruction following": "sha256:b276150816aabcc4",
-          "Version prompts in code": "sha256:d19b9aeef77ac752",
-          "Message formatting with Markdown and XML": "sha256:5d958678959dc67c",
-          "Few-shot learning": "sha256:3005ede5daf14db3",
-          "Include relevant context information": "sha256:17fee901b1f5e655",
-          "Prompting current models": "sha256:30f1aa5bfaa27aa3",
-          "Prompting reasoning models": "sha256:1611fe304a1b6c31",
-          "Next steps": "sha256:c6cde4216318b3b8",
+          "Choosing a model": "sha256:c36a6023e2a6053e",
+          "Prompt engineering": "sha256:b219213395863f50",
+          "Message roles and instruction following": "sha256:5a3192438ba64a63",
+          "Version prompts in code": "sha256:dea9bb00b0bf0009",
+          "Message formatting with Markdown and XML": "sha256:b4bfcaa8876963bf",
+          "Few-shot learning": "sha256:19015362947357b7",
+          "Include relevant context information": "sha256:b2907befba137ace",
+          "Prompting current models": "sha256:832e75562bd6d567",
+          "Prompting reasoning models": "sha256:b68e57b4c1233801",
+          "Next steps": "sha256:ccdc2765567e3b3d",
           "Other resources": "sha256:c16b5a619c14d254"
         },
         "headings": [
@@ -368,7 +386,7 @@
           "Few-shot learning",
           "Include relevant context information",
           "Prompting current models",
-          "Prompting best practices for the latest model",
+          "Prompting best practices for GPT-6.3",
           "Prompting reasoning models",
           "Next steps",
           "Other resources"
@@ -376,33 +394,28 @@
       },
       "latest-model": {
         "sections": {
-          "What's new": "sha256:79e020d060790794",
-          "Limitations": "sha256:f366e4f9ac10f838",
-          "Prompting best practices": "sha256:d79c15ee87ac62d0",
-          "Migration quickstart": "sha256:f0aff8f5ff2f61f2"
+          "What's new": "sha256:d67a0de3db7dcfae",
+          "Migrating from GPT-6.2 Astra": "sha256:d202d865135805cb",
+          "Prompting best practices": "sha256:f81ad9360273538f"
         },
         "headings": [
           "What's new",
-          "Limitations",
+          "Migrating from GPT-6.2 Astra",
           "Prompting best practices",
-          "GPT-6 Astra behavior",
-          "Initiative and follow-through",
-          "Instruction following",
-          "Personality and writing style",
-          "Subagent delegation",
-          "Testing and verification",
-          "Migration quickstart",
-          "Migrate with Codex",
-          "Update API and model parameters"
+          "Independent judgment",
+          "Task completion",
+          "Progress updates",
+          "Writing for others",
+          "Code-driven animation"
         ]
       },
       "reasoning": {
         "sections": {
           "Reasoning models vs. GPT models": "sha256:c1d7ecbb74ed6584",
-          "When to use our reasoning models": "sha256:18fd49e8772607b4",
-          "How to prompt reasoning models effectively": "sha256:f83286f3dd62c7ea",
+          "When to use our reasoning models": "sha256:7c58845b68474835",
+          "How to prompt reasoning models effectively": "sha256:3e299b413d1a65f0",
           "How to keep costs low and accuracy high": "sha256:9217b4ced413db03",
-          "Other resources": "sha256:b698fcd48fb3c703"
+          "Other resources": "sha256:c349263bc8ff565b"
         },
         "headings": [
           "Reasoning models vs. GPT models",
@@ -455,16 +468,17 @@
       },
       "pricing": {
         "sections": {
-          "*": "sha256:c1afee2111d0bb5f"
+          "*": "sha256:8dd9724457184cb8"
         },
         "headings": [
           "Standard pricing data",
-          "Batch pricing data",
           "Fast pricing data",
           "Ultrafast pricing data",
+          "Batch pricing data",
           "Grouped Pricing Table data",
           "Grouped Pricing Table data",
           "Pricing Table data",
+          "Grouped Pricing Table data",
           "Grouped Pricing Table data",
           "Grouped Pricing Table data",
           "Grouped Pricing Table data",
@@ -472,6 +486,74 @@
           "Grouped Pricing Table data",
           "Pricing Table data",
           "Pricing Table data"
+        ]
+      },
+      "gpt-6-guide": {
+        "sections": {
+          "What's new": "sha256:79e020d060790794",
+          "Limitations": "sha256:747a96334978ecb2",
+          "Prompting best practices": "sha256:d79c15ee87ac62d0",
+          "Migration quickstart": "sha256:f0aff8f5ff2f61f2"
+        },
+        "headings": [
+          "What's new",
+          "Limitations",
+          "Prompting best practices",
+          "GPT-6 Astra behavior",
+          "Initiative and follow-through",
+          "Instruction following",
+          "Personality and writing style",
+          "Subagent delegation",
+          "Testing and verification",
+          "Migration quickstart",
+          "Migrate with Codex",
+          "Update API and model parameters"
+        ]
+      },
+      "gpt-6-2-guide": {
+        "sections": {
+          "What's new": "sha256:9f097a206244c414",
+          "Prompting best practices": "sha256:36f87eecafb3b4c0",
+          "Migration quickstart": "sha256:43308bd806535eda"
+        },
+        "headings": [
+          "What's new",
+          "Prompting best practices",
+          "GPT-6.2 Astra behavior",
+          "Writing style",
+          "Task completion",
+          "Coding style",
+          "Frontend design",
+          "Migration quickstart",
+          "Update API and model parameters"
+        ]
+      },
+      "effort": {
+        "sections": {
+          "Reasoning effort": "sha256:6c15b513b4e5f50e",
+          "Reasoning mode": "sha256:bdd8f8c9e6b3dc70",
+          "Change reasoning mid-conversation": "sha256:ece4a70befa7010e"
+        },
+        "headings": [
+          "Get started with reasoning",
+          "Reasoning effort",
+          "Reasoning mode",
+          "How reasoning works",
+          "Controlling costs",
+          "Managing the context window",
+          "Allocating space for reasoning",
+          "Preserve reasoning across calls",
+          "Continue reasoning with stored responses",
+          "Preserve reasoning without stored responses",
+          "Keeping reasoning items in context",
+          "Change reasoning mid-conversation",
+          "Reasoning item removal across requests",
+          "Reasoning summaries",
+          "`phase` parameter",
+          "Round-trip assistant phase values",
+          "Advice on prompting",
+          "Prompt examples",
+          "Use case examples"
         ]
       }
     }
@@ -487,7 +569,12 @@
         "url": "https://aistudio.google.com/docs/models.md",
         "format": "md",
         "section": "All Gemini 4 models",
-        "model_regex": "gemini-4(?:\\.\\d+)?-[a-z]+(?:-preview)?(?![\\w-]|\\.\\d)"
+        "model_regex": "gemini-4(?:\\.\\d+)?-[a-z]+(?:-preview)?(?![\\w-]|\\.\\d)",
+        "exclude": [
+          "gemini-4-models",
+          "gemini-4-live"
+        ],
+        "flagship": "gemini-4-carbon"
       },
       {
         "url": "https://aistudio.google.com/docs/models.md",
@@ -527,21 +614,45 @@
         "watch": [
           "##"
         ]
+      },
+      "whats-new-4-neon": {
+        "url": "https://aistudio.google.com/docs/whats-new-gemini-4-neon.md",
+        "format": "md",
+        "watch": [
+          "New model",
+          "What's new in Gemini 4 Neon",
+          "Choosing between Neon, Carbon, Hydrogen, and other models",
+          "Understanding thinking levels",
+          "Setting output token limits",
+          "Migrate from Gemini 3 and earlier"
+        ]
+      },
+      "whats-new-4-hydrogen": {
+        "url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen.md",
+        "format": "md",
+        "watch": [
+          "New model",
+          "What's new in Gemini 4 Hydrogen",
+          "Choosing between Hydrogen, Carbon, Neon, and other models",
+          "Understanding thinking levels",
+          "Setting output token limits",
+          "Migrate from Gemini 3.8 Flash and earlier"
+        ]
       }
     },
     "fingerprints": {
       "prompting-strategies": {
         "sections": {
           "Topic-specific prompt guides": "sha256:13bedbf4457197c1",
-          "Clear and specific instructions": "sha256:d9600667d72932bc",
-          "Zero-shot vs few-shot prompts": "sha256:a0f9e595a2d4e2af",
-          "Add context": "sha256:61a7ce53af0296bb",
+          "Clear and specific instructions": "sha256:93e55dc79e3a8527",
+          "Zero-shot vs few-shot prompts": "sha256:042922967fd40067",
+          "Add context": "sha256:96d1c3863ab57228",
           "Break down prompts into components": "sha256:9544a82f5be54326",
           "Experiment with model parameters": "sha256:09f985b488aa929e",
-          "Prompt iteration strategies": "sha256:1f876026031ea2dc",
+          "Prompt iteration strategies": "sha256:d25f656d7314e5f5",
           "Fallback responses": "sha256:d6f2f6829eacb94c",
           "Grounding and code execution": "sha256:9d5d188ed2d2494f",
-          "Gemini 3": "sha256:24e534963e1fc48d",
+          "Gemini 3": "sha256:2d13ea6f9adddbbd",
           "Agentic workflows": "sha256:d5fadf478e19965e",
           "Next steps": "sha256:d681c603b93bd862"
         },
@@ -576,13 +687,13 @@
       },
       "latest-model": {
         "sections": {
-          "Compare Gemini models": "sha256:0a9c05c0dc335bc0",
+          "Compare Gemini models": "sha256:2a5fecf98438b286",
           "What's new guides": "sha256:c5edf0a8c5726f75",
-          "Latest models across modalities": "sha256:5707ea8e66cd8e56",
-          "Quickstart": "sha256:94be57cbf96a5fd3",
+          "Latest models across modalities": "sha256:04a9b24b2b6a23d1",
+          "Quickstart": "sha256:57334774388c8bd7",
           "Set up your coding agent": "sha256:5ac1bc5efd338ec3",
-          "Specialized models": "sha256:586781b74c71fa4e",
-          "What's next": "sha256:5c1d4b5a0738ac20"
+          "Specialized models": "sha256:7e5df05e437df92c",
+          "What's next": "sha256:d54db1835e600c1c"
         },
         "headings": [
           "Compare Gemini models",
@@ -603,9 +714,9 @@
           "Parameter updates and best practices in Gemini 3.x": "sha256:baf867f39cf5dd03",
           "Gemini 3 family features": "sha256:d7e86ce5e91ead4e",
           "Prompting best practices": "sha256:ce4f443f8e15d0a3",
-          "Limitations": "sha256:7ad50fe396ddafb1",
+          "Limitations": "sha256:fe2f3f2d36649b5b",
           "FAQ": "sha256:9f2756287b5f32ac",
-          "Other models": "sha256:4852ebd33ec2a28a",
+          "Other models": "sha256:137401036099ee76",
           "What's next": "sha256:6205a5bae6f62586"
         },
         "headings": [
@@ -633,12 +744,12 @@
       },
       "thinking": {
         "sections": {
-          "Interactions with thinking": "sha256:7e2b76ba96bfd87c",
-          "Thought summaries": "sha256:69b47474efa43e1f",
-          "Streaming with thinking": "sha256:350577490d6f5129",
-          "Controlling thinking": "sha256:28ecea798fa23d57",
+          "Interactions with thinking": "sha256:ee3758dc5eb126bb",
+          "Thought summaries": "sha256:aece46f5c49f21ce",
+          "Streaming with thinking": "sha256:a4644298c639d03a",
+          "Controlling thinking": "sha256:d7560cc351d5ecf0",
           "Thought signatures": "sha256:3982847e143eb49d",
-          "Pricing": "sha256:24efdce81a141fb9",
+          "Pricing": "sha256:254b231c10781c49",
           "Best practices": "sha256:52f1890648250f42",
           "What's next": "sha256:24482939c9177718"
         },
@@ -647,6 +758,7 @@
           "Thought summaries",
           "Streaming with thinking",
           "Controlling thinking",
+          "Understanding thinking levels",
           "Token limits and `max_output_tokens`",
           "Thought signatures",
           "Stateful mode (Recommended)",
@@ -658,60 +770,72 @@
       },
       "pricing": {
         "sections": {
-          "Gemini 4 Carbon": "sha256:2ecc2581c3ce4cb4",
-          "Gemini 4 Argon": "sha256:10feffed2d70a90e",
-          "Gemini 3.8 Flash": "sha256:35d8bd84a1626261",
+          "Gemini 4 Carbon": "sha256:791d9495cb5c3ab6",
+          "Gemini 4 Neon": "sha256:9615dbda0930f86b",
+          "Gemini 4 Hydrogen": "sha256:1d46beb12988c3f0",
+          "Gemini 4 Live": "sha256:3d1ee3ea59bb0d63",
+          "Gemini 4 Live Translate": "sha256:df8c032c561c755c",
+          "Gemini Transcribe 1": "sha256:04f02100181449c4",
+          "Gemini Transcribe Live 1": "sha256:1c8d65b5d0135f57",
+          "Gemini 4 Argon": "sha256:42e663cd413a5eca",
+          "Gemini 3.8 Flash": "sha256:ef4d2b1bc1b88c07",
           "Gemini 3.6 Flash": "sha256:ff102fceb74aaf4a",
-          "Gemini 3.5 Transcribe Live": "sha256:e5fdef13a7ae916f",
-          "Gemini 3.5 Transcribe": "sha256:3ba4159a261d048f",
-          "Gemini 3.5 Flash-Lite": "sha256:3bd570c35a52bc94",
+          "Gemini 3.5 Transcribe": "sha256:ef9dc1b55bd01f7d",
+          "Gemini 3.5 Transcribe Live": "sha256:e07c1ec77645a79d",
+          "Gemini 3.5 Flash-Lite": "sha256:0294d30dee2d7cd3",
+          "Genie 4": "sha256:876d7b3cab17c84c",
           "Gemini Omni 1.2 Flash": "sha256:ec7a305735dad388",
-          "Gemini Omni 1.1 Flash": "sha256:e2d6771be2950717",
           "Gemini 3.8 Live, Gemini 3.8 Live Extended Thinking, and Gemini 3.1 Flash Live Preview": "sha256:632c91dd76ec76cc",
           "Gemini 3.5 Live Translate": "sha256:f0a4066467893ad5",
           "Gemini 3.1 Flash-Lite": "sha256:8539e5bb5ecda4bf",
-          "Gemini 3.1 Pro Preview": "sha256:068939f98bed7916",
+          "Gemini 3.1 Pro Preview": "sha256:1d224a3c4717221b",
+          "Gemini Nano Banana 3 🍌": "sha256:bb6421f389af7963",
           "Gemini Nano Banana 2.1 🍌": "sha256:b41457196341b380",
-          "Gemini 3.1 Flash Image (Nano Banana 2) 🍌": "sha256:8ab6c3d99ac4fe14",
+          "Gemini 3.1 Flash Image (Nano Banana 2) 🍌": "sha256:acf67d40addbd58a",
           "Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite) 🍌": "sha256:15652f76dbf7ce9c",
           "Gemini 3.8 Flash TTS": "sha256:448aafd7e07f17cc",
           "Gemini 3.8 Flash-Lite TTS": "sha256:c3c059d3319a3a27",
-          "Gemini 3.1 Flash TTS Preview": "sha256:7e8b7a712d6e1965",
+          "Gemini 3.1 Flash TTS Preview": "sha256:8096176bcd03c836",
           "Gemini 3 Flash Preview": "sha256:fe0eb06e93f5ec26",
           "Gemini 3 Pro Image (Nano Banana Pro) 🍌": "sha256:2fa478b7fd57a174",
-          "Gemini 2.5 Pro": "sha256:9fb4ce6b802549be",
-          "Gemini 2.5 Flash": "sha256:68aa8e733781fbdb",
           "Gemini 2.5 Flash-Lite": "sha256:839d00d22adf8baf",
           "Gemini 2.5 Flash Native Audio (Live API)": "sha256:1f9ea4b7c905302c",
-          "Gemini 2.5 Flash Image (Nano Banana) 🍌": "sha256:85f6f5f004217504",
+          "Gemini 2.5 Flash Image (Nano Banana) 🍌": "sha256:4a498bdb09c37874",
           "Gemini 2.5 Flash Preview TTS": "sha256:744193d6543ada49",
           "Gemini 2.5 Pro Preview TTS": "sha256:00659fd3edeffb28",
           "Lyria 3.5": "sha256:2788a2395b4ef1bf",
           "Lyria 3": "sha256:e0f6ae3d8cb5d87b",
-          "Gemini Decision": "sha256:0b241b106cdc50f4",
+          "Gemini Decision 1": "sha256:0b241b106cdc50f4",
           "Gemini Embedding 2": "sha256:a2b0bcf100514ee3",
           "Gemini Embedding": "sha256:9d13d89f25e01d4a",
           "Gemini Robotics ER 2 Preview": "sha256:4772e175268546e9",
           "Gemini Robotics ER 2 Streaming Preview": "sha256:e7476d5842fb45e8",
-          "[Gemma 4](https://ai.google.dev/gemma/docs/core/model_card_4)": "sha256:32ce8b5088ff815f",
-          "Pricing for tools": "sha256:91e0d51bb0674b91",
-          "Pricing for agents": "sha256:f90bdb92cae4bdd0",
+          "[Gemma 4](https://gemma.ai/models/gemma-4/model-card/)": "sha256:32ce8b5088ff815f",
+          "Pricing for tools": "sha256:012b5d11db135914",
+          "Pricing for agents": "sha256:b0acf1afad253a30",
           "Notes": "sha256:b087b76007837371"
         },
         "headings": [
           "Gemini 4 Carbon",
+          "Gemini 4 Neon",
+          "Gemini 4 Hydrogen",
+          "Gemini 4 Live",
+          "Gemini 4 Live Translate",
+          "Gemini Transcribe 1",
+          "Gemini Transcribe Live 1",
           "Gemini 4 Argon",
           "Gemini 3.8 Flash",
           "Gemini 3.6 Flash",
-          "Gemini 3.5 Transcribe Live",
           "Gemini 3.5 Transcribe",
+          "Gemini 3.5 Transcribe Live",
           "Gemini 3.5 Flash-Lite",
+          "Genie 4",
           "Gemini Omni 1.2 Flash",
-          "Gemini Omni 1.1 Flash",
           "Gemini 3.8 Live, Gemini 3.8 Live Extended Thinking, and Gemini 3.1 Flash Live Preview",
           "Gemini 3.5 Live Translate",
           "Gemini 3.1 Flash-Lite",
           "Gemini 3.1 Pro Preview",
+          "Gemini Nano Banana 3 🍌",
           "Gemini Nano Banana 2.1 🍌",
           "Gemini 3.1 Flash Image (Nano Banana 2) 🍌",
           "Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite) 🍌",
@@ -720,8 +844,6 @@
           "Gemini 3.1 Flash TTS Preview",
           "Gemini 3 Flash Preview",
           "Gemini 3 Pro Image (Nano Banana Pro) 🍌",
-          "Gemini 2.5 Pro",
-          "Gemini 2.5 Flash",
           "Gemini 2.5 Flash-Lite",
           "Gemini 2.5 Flash Native Audio (Live API)",
           "Gemini 2.5 Flash Image (Nano Banana) 🍌",
@@ -729,12 +851,12 @@
           "Gemini 2.5 Pro Preview TTS",
           "Lyria 3.5",
           "Lyria 3",
-          "Gemini Decision",
+          "Gemini Decision 1",
           "Gemini Embedding 2",
           "Gemini Embedding",
           "Gemini Robotics ER 2 Preview",
           "Gemini Robotics ER 2 Streaming Preview",
-          "[Gemma 4](https://ai.google.dev/gemma/docs/core/model_card_4)",
+          "[Gemma 4](https://gemma.ai/models/gemma-4/model-card/)",
           "Pricing for tools",
           "Pricing for agents",
           "Notes"
@@ -742,23 +864,23 @@
       },
       "whats-new-4": {
         "sections": {
-          "New model": "sha256:b94d72668dedcc7e",
+          "New model": "sha256:a7f1a64bdd4742e2",
           "Quickstart": "sha256:f46ce664a3bf078f",
           "What's new in Gemini 4 Carbon": "sha256:b4afd22409ac988b",
-          "Choosing between Carbon, Argon, and other models": "sha256:bb07f374250aee33",
+          "Choosing between Carbon, Neon, Hydrogen, and other models": "sha256:e6a2bd1201153387",
           "Understanding thinking levels": "sha256:b434a6cc556e8d43",
           "Larger output and long decode": "sha256:fdda7f79909d1a6f",
           "Gemini 4 Carbon in Managed Agents": "sha256:911c6e108624d2c4",
-          "Migration checklist": "sha256:59f17580ff3c70d1",
-          "Pricing": "sha256:503ad8274f45ff25",
-          "Other models": "sha256:e84567e6b9ae0687",
+          "Migration checklist": "sha256:fefd7169a400fbb4",
+          "Pricing": "sha256:bf28769dd4a7a566",
+          "Other models": "sha256:e6ed01e2b0674345",
           "What's next": "sha256:1e1fb144269d2911"
         },
         "headings": [
           "New model",
           "Quickstart",
           "What's new in Gemini 4 Carbon",
-          "Choosing between Carbon, Argon, and other models",
+          "Choosing between Carbon, Neon, Hydrogen, and other models",
           "Understanding thinking levels",
           "Larger output and long decode",
           "Setting output token limits",
@@ -773,14 +895,14 @@
       },
       "whats-new-3-8": {
         "sections": {
-          "New model": "sha256:a16f8921b3fca5b4",
+          "New model": "sha256:5ba6c9d34d409e49",
           "Quickstart": "sha256:f918ffda45bf6e29",
-          "What's new in Gemini 3.8 Flash": "sha256:13abd19fac726f2c",
+          "What's new in Gemini 3.8 Flash": "sha256:11a3775f53bd8f02",
           "Understanding reasoning levels": "sha256:9fffe068be1d42c3",
           "Updated Antigravity agent": "sha256:d9a53f8182234f70",
           "Migration checklist": "sha256:078e048b6f7cebf6",
-          "Pricing": "sha256:f0fca59868b1e92b",
-          "Other models": "sha256:0adde108cc59f325",
+          "Pricing": "sha256:986d5b52d471ad0e",
+          "Other models": "sha256:d923ff32451ca5f8",
           "What's next": "sha256:c3bbacdd7c8d6425"
         },
         "headings": [
@@ -795,6 +917,57 @@
           "Other models",
           "What's next"
         ]
+      },
+      "whats-new-4-neon": {
+        "sections": {
+          "New model": "sha256:1f19473887711f5d",
+          "What's new in Gemini 4 Neon": "sha256:f41cd550d7558814",
+          "Choosing between Neon, Carbon, Hydrogen, and other models": "sha256:f697db2072da93c9",
+          "Understanding thinking levels": "sha256:b5bc3a4c48f794da",
+          "Setting output token limits": "sha256:cd965f653921861d",
+          "Migrate from Gemini 3 and earlier": "sha256:5604733309dc610a"
+        },
+        "headings": [
+          "New model",
+          "Quickstart",
+          "What's new in Gemini 4 Neon",
+          "Choosing between Neon, Carbon, Hydrogen, and other models",
+          "Understanding thinking levels",
+          "Larger output and long decode",
+          "Setting output token limits",
+          "Migration checklist",
+          "Migrate from Gemini 4 Carbon, Argon, or Hydrogen",
+          "Migrate from Gemini 3 and earlier",
+          "Pricing",
+          "Other models",
+          "What's next"
+        ]
+      },
+      "whats-new-4-hydrogen": {
+        "sections": {
+          "New model": "sha256:cebf929c34fb7657",
+          "What's new in Gemini 4 Hydrogen": "sha256:c9908fb3db96a008",
+          "Choosing between Hydrogen, Carbon, Neon, and other models": "sha256:b0d788281bffc805",
+          "Understanding thinking levels": "sha256:ac035333905f6533",
+          "Setting output token limits": "sha256:cd965f653921861d",
+          "Migrate from Gemini 3.8 Flash and earlier": "sha256:5359e02bbe733356"
+        },
+        "headings": [
+          "New model",
+          "Quickstart",
+          "What's new in Gemini 4 Hydrogen",
+          "Choosing between Hydrogen, Carbon, Neon, and other models",
+          "Understanding thinking levels",
+          "Larger output and long decode",
+          "Setting output token limits",
+          "Updated Antigravity agent",
+          "Migration checklist",
+          "Migrate from Gemini 3.8 Flash and earlier",
+          "Migrate from or pair with other Gemini 4 models",
+          "Pricing",
+          "Other models",
+          "What's next"
+        ]
       }
     }
   },
@@ -805,37 +978,50 @@
       "x-ai"
     ],
     "lineup": {
-      "url": "https://docs.x.ai/developers/models",
+      "url": "https://docs.grok.com/developers/models.md",
       "format": "md",
       "model_regex": "grok-\\d+(?:\\.\\d+)?",
       "section": "Which model should I choose"
     },
     "sources": {
       "model-pages": {
-        "url_pattern": "https://docs.x.ai/developers/{model}",
+        "url_pattern": "https://docs.grok.com/developers/{model}.md",
         "format": "md",
         "optional": true
       },
       "reasoning": {
-        "url": "https://docs.x.ai/developers/model-capabilities/text/reasoning",
+        "url": "https://docs.grok.com/developers/model-capabilities/text/reasoning.md",
         "format": "md"
       },
       "pricing": {
-        "url": "https://docs.x.ai/developers/pricing",
+        "url": "https://docs.grok.com/developers/pricing.md",
         "format": "md",
         "watch": [
           "##"
+        ]
+      },
+      "best-practices": {
+        "url": "https://docs.grok.com/developers/model-capabilities/text/best-practices.md",
+        "format": "md",
+        "watch": [
+          "Use the Responses API",
+          "Keep reasoning in agent loops",
+          "Reasoning effort",
+          "Output length",
+          "Sampling parameters",
+          "Use prompt caching to lower cost",
+          "Design the eval"
         ]
       }
     },
     "fingerprints": {
       "model-pages:grok-4-7": {
         "sections": {
-          "Using the API": "sha256:ab44f5c7467530ed",
+          "Using the API": "sha256:f596d8aab8e16930",
           "At a glance": "sha256:d2f89334b0308c29",
-          "Important details": "sha256:c34b2667a90ff0f2",
-          "Fast variant": "sha256:41a2a0d36347d4f9",
-          "Where it runs": "sha256:0e6c19d7d624801d",
+          "Important details": "sha256:f50fd6560b521f88",
+          "Fast variant": "sha256:203f1975e18a7683",
+          "Where it runs": "sha256:0056ff35d00b1d0f",
           "Learn more": "sha256:5814703b247115f3"
         },
         "headings": [
@@ -849,48 +1035,76 @@
       },
       "reasoning": {
         "sections": {
-          "Key Features": "sha256:e5b6d84a0f87a8fd",
-          "The `reasoning_effort` parameter": "sha256:816da37e9e8e7f7e",
-          "Summarized Reasoning Content": "sha256:3fa7170e3b7ad172"
+          "Key features": "sha256:8876431f4a293104",
+          "The `reasoning_effort` parameter": "sha256:290a5350edcd78a7",
+          "Summarized reasoning content": "sha256:aba9e17198982bae"
         },
         "headings": [
-          "Key Features",
-          "Encrypted Reasoning Content",
+          "Key features",
+          "Encrypted reasoning content",
+          "When encrypted reasoning is dropped",
           "The `reasoning_effort` parameter",
           "Effort levels",
           "Setting reasoning effort",
           "Multi-agent model",
           "Summary table",
-          "Summarized Reasoning Content",
-          "Sample Output"
+          "Summarized reasoning content",
+          "Sample output"
         ]
       },
       "pricing": {
         "sections": {
-          "Tools Pricing": "sha256:ffbf678278d4afa5",
-          "Batch API Pricing": "sha256:2b2199b47ce3ed45",
-          "Priority Processing Pricing": "sha256:f32fce090eb41cfc",
-          "Grok 4.7 Fast pricing (Cursor and Grok Build only)": "sha256:dcb0bfa64ebaa173",
-          "US Regional Endpoint Pricing": "sha256:d5ffdc32989d0662",
-          "Files and Collections Pricing": "sha256:19cf3980f6f79055",
-          "Usage Guidelines Violation Fee": "sha256:9c40f6bcd800db58",
-          "Billing and Availability": "sha256:f41fd4e6cbb05289"
+          "Tools pricing": "sha256:801c6bef2d4432a3",
+          "Batch API pricing": "sha256:e3263f13872e9abb",
+          "Priority processing pricing": "sha256:f32fce090eb41cfc",
+          "Grok 4.7 Fast pricing (Grok Build only)": "sha256:0d17d4229e4d37c7",
+          "US regional endpoint pricing": "sha256:51baa63da9bc7ecc",
+          "Files and collections pricing": "sha256:41764b53b5cd3145",
+          "Usage guidelines violation fee": "sha256:9c40f6bcd800db58",
+          "Billing and availability": "sha256:e6e94b8cd2139e28"
         },
         "headings": [
           "Text API Pricing",
-          "Imagine Pricing",
+          "Image & Video Pricing",
           "Voice Pricing",
-          "Tools Pricing",
-          "Token Costs",
-          "Tool Invocation Costs",
-          "Batch API Pricing",
-          "Priority Processing Pricing",
-          "Grok 4.7 Fast pricing (Cursor and Grok Build only)",
-          "US Regional Endpoint Pricing",
-          "Files and Collections Pricing",
-          "Download Costs",
-          "Usage Guidelines Violation Fee",
-          "Billing and Availability"
+          "Tools pricing",
+          "Token costs",
+          "Tool invocation costs",
+          "Batch API pricing",
+          "Priority processing pricing",
+          "Grok 4.7 Fast pricing (Grok Build only)",
+          "US regional endpoint pricing",
+          "Files and collections pricing",
+          "Download costs",
+          "Usage guidelines violation fee",
+          "Billing and availability"
+        ]
+      },
+      "best-practices": {
+        "sections": {
+          "Use the Responses API": "sha256:2cf4319a6924c9a7",
+          "Keep reasoning in agent loops": "sha256:6c45bdf88d4d5247",
+          "Reasoning effort": "sha256:5920e5195543702a",
+          "Output length": "sha256:c34406c23266a927",
+          "Sampling parameters": "sha256:7a4cee026a149c57",
+          "Use prompt caching to lower cost": "sha256:a3c4ec05165fcc74",
+          "Design the eval": "sha256:28c590b6a30a0fa9"
+        },
+        "headings": [
+          "Use the Responses API",
+          "Send encrypted reasoning back with every turn",
+          "Keep reasoning in agent loops",
+          "Use prompt caching to lower cost",
+          "Configure requests for reasoning models",
+          "Reasoning effort",
+          "Streaming and timeouts",
+          "Output length",
+          "Sampling parameters",
+          "Errors, retries, and rate limits",
+          "Evaluate Grok models",
+          "Design the eval",
+          "Run, measure, and compare",
+          "Related"
         ]
       }
     }
@@ -920,12 +1134,21 @@
       "migration": {
         "url": "https://docs.z.ai/guides/overview/migrate-to-glm-new.md",
         "format": "md"
+      },
+      "glm-5-4": {
+        "url": "https://docs.z.ai/guides/llm/glm-5.4.md",
+        "format": "md",
+        "watch": [
+          "Overview",
+          "How to Use",
+          "Key Advancements"
+        ]
       }
     },
     "fingerprints": {
       "glm-flagship": {
         "sections": {
-          "Overview": "sha256:a6c9ecffa9f1f6f4",
+          "Overview": "sha256:c57421867b2f8e2e",
           "Feature Changes": "sha256:3089932e7673bff8",
           "How to Use": "sha256:cc36b846618b477f",
           "Capability Support": "sha256:ad4e77e971d0d25a",
@@ -965,13 +1188,13 @@
       },
       "migration": {
         "sections": {
-          "GLM-5.3 Features": "sha256:d535e444fb19e37d",
-          "Migration Checklist": "sha256:f7f53237126e60ca",
-          "Start Migration": "sha256:7ab5b64a534f186d",
+          "GLM-5.4 Features": "sha256:d535e444fb19e37d",
+          "Migration Checklist": "sha256:7a860d2204483eab",
+          "Start Migration": "sha256:384c651833c6b2c5",
           "More Resources": "sha256:2e2bb919a0296a5d"
         },
         "headings": [
-          "GLM-5.3 Features",
+          "GLM-5.4 Features",
           "Migration Checklist",
           "Start Migration",
           "1. Update Model Identifier",
@@ -980,6 +1203,19 @@
           "4. Streaming Output and Tool Calls (Optional)",
           "5. Testing and Regression",
           "More Resources"
+        ]
+      },
+      "glm-5-4": {
+        "sections": {
+          "Overview": "sha256:e767c8224e3f6378",
+          "How to Use": "sha256:d161ff2d9c5e080d",
+          "Key Advancements": "sha256:8364abf0cbd48bf5"
+        },
+        "headings": [
+          "Overview",
+          "How to Use",
+          "Capability Support",
+          "Key Advancements"
         ]
       }
     }
@@ -1125,37 +1361,38 @@
       "url": "https://docs.mistral.ai/getting-started/models/",
       "format": "html",
       "model_regex": "mistral[ -](?!moderation|embed)[a-z]+[ -]\\d+(?:\\.\\d+)?(?!\\d)",
-      "section": "mistral"
+      "section": "mistral",
+      "flagship": "mistral-large-\\d+"
     },
     "sources": {
       "prompting": {
-        "url": "https://docs.mistral.ai/studio/conversations/chat-completion/prompting.md",
+        "url": "https://docs.mistral.ai/inference/conversations/chat-completion/prompting.md",
         "format": "md"
       },
       "reasoning": {
-        "url": "https://docs.mistral.ai/studio/conversations/reasoning.md",
+        "url": "https://docs.mistral.ai/inference/conversations/reasoning.md",
         "format": "md"
       }
     },
     "fingerprints": {
       "prompting": {
         "sections": {
-          "*": "sha256:54eee7148e205185"
+          "*": "sha256:c06fa779d33b7493"
         },
         "headings": [
-          "The Art of Crafting Prompts",
-          "What you should Avoid",
-          "Include a confidence score",
-          "Introduce an evaluation step",
-          "Employ another LLM for evaluation"
+          "Main Concepts",
+          "What to Avoid",
+          "Prompting Examples"
         ]
       },
       "reasoning": {
         "sections": {
-          "*": "sha256:f61c7e49c816f31d"
+          "*": "sha256:20831f2466441703"
         },
         "headings": [
-          "Model"
+          "Before you start",
+          "Usage",
+          "Handling thinking chunks"
         ]
       }
     }
@@ -1208,8 +1445,8 @@
     "fingerprints": {
       "reasoning": {
         "sections": {
-          "How it works": "sha256:4c10e8f0b4a48779",
-          "Usage": "sha256:33bf1b7f40593413",
+          "How it works": "sha256:171180c229520b03",
+          "Usage": "sha256:9b34f2df354e7946",
           "Multi-turn reasoning": "sha256:acc0300ba47298e3",
           "Reasoning summaries": "sha256:897ecdcd783ba0be",
           "Token usage": "sha256:1ae5bdbb757563c3",
@@ -1291,8 +1528,7 @@
           "Retrieval-augmented generation",
           "Limiting extraneous tokens",
           "Program-aided language models",
-          "Reducing hallucinations",
-          "Please confirm your identity"
+          "Reducing hallucinations"
         ]
       }
     }
@@ -1356,9 +1592,9 @@
       },
       "effort": {
         "sections": {
-          "Set the reasoning effort": "sha256:020be73249df3294",
+          "Set the reasoning effort": "sha256:d9de27eb7dfba967",
           "Fields": "sha256:007ed91a3d1fce69",
-          "Related reading": "sha256:3b15c68af4d5bbf2"
+          "Related reading": "sha256:d5f5c6930721718b"
         },
         "headings": [
           "Set the reasoning effort",
@@ -1384,7 +1620,7 @@
           "Important limits": "sha256:4570457d32990a9d",
           "FAQ": "sha256:c396735f7262fe97",
           "Model Pricing": "sha256:9fc2f98fafa61b37",
-          "Related docs": "sha256:5f332fd562a3b7c4"
+          "Related docs": "sha256:109f80d60dfa3b6b"
         },
         "headings": [
           "Overview",
@@ -1411,23 +1647,20 @@
       },
       "thinking": {
         "sections": {
-          "Choose the right thinking model": "sha256:792666df5e75a8f3",
-          "Basic calls": "sha256:ae9571e39be40b56",
-          "Control thinking behavior": "sha256:6d1e36be460e7f83",
-          "Read reasoning\\_content from the response": "sha256:b17c1080891a0344",
-          "Configure multi-step tool calls": "sha256:4a0e7ee60804aeab",
-          "Preserve thinking across turns (Preserved Thinking)": "sha256:633231c6f316d10e",
-          "Frequently Asked Questions": "sha256:6e4ea5f90e0997c0"
+          "Choose the right thinking model": "sha256:0258a86750c9b402",
+          "Basic calls": "sha256:d7df417ef7f48b93",
+          "Control thinking behavior": "sha256:9917e0705d39d137",
+          "Read reasoning\\_content from the response": "sha256:4d523fefec2a99fc",
+          "Configure multi-step tool calls": "sha256:16491129490c5268",
+          "Preserve thinking across turns (Preserved Thinking)": "sha256:1721abf1dccba098",
+          "Frequently Asked Questions": "sha256:4fc5dd20be654c9c"
         },
         "headings": [
           "Choose the right thinking model",
           "Basic calls",
           "Call kimi-k3.1-pro",
-          "Call kimi-k2.7-code: no thinking parameter needed",
-          "Call kimi-k2.6: reasoning output by default",
           "Control thinking behavior",
           "K3.1 Pro: adjust reasoning effort with `reasoning_effort`",
-          "Control kimi-k2.6 thinking with the thinking parameter",
           "Read reasoning\\_content from the response",
           "Configure multi-step tool calls",
           "Complete example: generate a daily news report",
@@ -1454,7 +1687,7 @@
           "Official tools": "sha256:ea5b548745716fce",
           "Important limits": "sha256:02eb549df1ddcc84",
           "FAQ": "sha256:9111271de15a33fb",
-          "Related docs": "sha256:cf23c63dba0f3737"
+          "Related docs": "sha256:29e0b80e8ce2b4e7"
         },
         "headings": [
           "Overview",
@@ -1498,13 +1731,13 @@
     "fingerprints": {
       "best-practices": {
         "sections": {
-          "Deterministic and non-deterministic instructions": "sha256:233a5c055d08b4a7",
+          "Deterministic and non-deterministic instructions": "sha256:23eaa0b6dda6747e",
           "Tell Claude what it can't see": "sha256:abdca81bd7de5e34",
-          "Give Claude a check to run": "sha256:1eaac2bc47e0e3ce",
-          "Enforce the rules that can't have exceptions": "sha256:ac4d7eedebeaff5d",
-          "Change a default": "sha256:8451f8c3a69edf64",
+          "Give Claude a check to run": "sha256:618702d8466a2146",
+          "Enforce the rules that can't have exceptions": "sha256:a59ffa8fc1e6a642",
+          "Change a default": "sha256:166352c9608d691f",
           "Steer the session": "sha256:12785583f16ecc83",
-          "Let Claude run without you": "sha256:7338abeab486f29d",
+          "Let Claude run without you": "sha256:2d3c4f5812e41c28",
           "What you can stop doing": "sha256:23ae839a1a311a3c",
           "Related resources": "sha256:75adccc3e237099b"
         },
@@ -1551,12 +1784,12 @@
     ],
     "sources": {
       "best-practices": {
-        "url": "https://learn.chatgpt.com/guides/best-practices",
-        "format": "html",
+        "url": "https://learn.chatgpt.com/guides/best-practices.md",
+        "format": "md",
         "watch": [
           "Strong first use: Context and prompts",
           "Plan first for difficult tasks",
-          "Make guidance reusable with AGENTS.md",
+          "Make guidance reusable with `AGENTS.md`",
           "Configure Codex for consistency",
           "Improve reliability with testing and review",
           "Use MCPs for external context",
@@ -1578,123 +1811,21 @@
     "fingerprints": {
       "best-practices": {
         "sections": {
-          "Strong first use: Context and prompts": "sha256:659db842790d8a85",
-          "Plan first for difficult tasks": "sha256:2e8369ad025af605",
-          "Make guidance reusable with AGENTS.md": "sha256:990b6b169f5e3687",
-          "Configure Codex for consistency": "sha256:1e818be4df614551",
-          "Improve reliability with testing and review": "sha256:b1472f3535454679",
-          "Use MCPs for external context": "sha256:b534dc869b29891c",
-          "Turn repeatable work into skills": "sha256:88ae7a58abceabc3",
-          "Use scheduled tasks for repeated work": "sha256:dee2893851ef5b6a",
-          "Organize long-running chats": "sha256:79ed2fc83e2caea6",
-          "Common mistakes": "sha256:3d386d3539f6904b"
+          "Strong first use: Context and prompts": "sha256:423b863182f7549c",
+          "Plan first for difficult tasks": "sha256:223573113d33b313",
+          "Make guidance reusable with `AGENTS.md`": "sha256:1dddd4ae66a56fc4",
+          "Configure Codex for consistency": "sha256:2a5b6af693c8822e",
+          "Improve reliability with testing and review": "sha256:6a65acc86e89aad9",
+          "Use MCPs for external context": "sha256:a22b47179ec8eae4",
+          "Turn repeatable work into skills": "sha256:697088f8395ffe79",
+          "Use scheduled tasks for repeated work": "sha256:4053e79b6349ad4b",
+          "Organize long-running chats": "sha256:41ba030b4d15b436",
+          "Common mistakes": "sha256:56510411643acd01"
         },
         "headings": [
-          "Search developer resources",
-          "Suggested",
-          "Suggested",
-          "Get started",
-          "Core concepts",
-          "SDKs and CLI",
-          "Cloud providers",
-          "Resources",
-          "Legacy APIs",
-          "Choose a model",
-          "Text and code",
-          "Prompting",
-          "Reasoning",
-          "Images",
-          "Realtime and audio",
-          "Specialized models",
-          "Agents API",
-          "Agents SDK",
-          "ChatKit",
-          "Search and retrieval",
-          "Connect tools and data",
-          "Build tool workflows",
-          "Computer and code",
-          "Media",
-          "GPT-Live",
-          "Realtime API",
-          "Build with voice",
-          "Connections",
-          "Audio processing",
-          "Go live",
-          "Performance and quality",
-          "Evaluation",
-          "Cost and throughput",
-          "Safety and governance",
-          "Infrastructure and access",
-          "Operations",
-          "Core concepts",
-          "Plan",
-          "Build",
-          "Test and publish",
-          "Conversion specs",
-          "Guides",
-          "Resources",
-          "Identity",
-          "ChatGPT plan usage",
-          "Guides",
-          "File Upload",
-          "API",
-          "Measurement",
-          "Advertiser API",
-          "API Reference",
-          "Get started",
-          "Get started",
-          "Foundations",
-          "Explore",
-          "Available on",
-          "Releases",
-          "Workflows",
-          "Capabilities",
-          "Sites",
-          "dots",
-          "ChatGPT Space",
-          "Reference",
-          "Customization",
-          "Config file",
-          "Agent configuration",
-          "Extend ChatGPT and Codex",
-          "Linux",
-          "Windows",
-          "Development workflows",
-          "Extend and automate",
-          "Environments",
-          "Codex Cloud",
-          "Build with Codex",
-          "Third-party integrations",
-          "Reference",
-          "Permissions",
-          "Codex Security",
-          "Cyber safety",
-          "Getting started",
-          "Feature Configuration",
-          "Identity and access",
-          "Configuration",
-          "Advanced deployment",
-          "ChatGPT EDU",
-          "ChatGPT Work",
-          "Collaboration and sharing",
-          "Plugins and connections",
-          "Usage and analytics",
-          "Security and compliance",
-          "Community",
-          "Blog",
-          "Community",
-          "Blog",
-          "Recent",
-          "Topics",
-          "Topics",
-          "Contribute",
-          "Categories",
-          "Topics",
-          "Programs",
-          "Spaces",
           "Strong first use: Context and prompts",
           "Plan first for difficult tasks",
-          "Make guidance reusable with AGENTS.md",
+          "Make guidance reusable with `AGENTS.md`",
           "Configure Codex for consistency",
           "Improve reliability with testing and review",
           "Use MCPs for external context",
@@ -1716,7 +1847,7 @@
           "Use voice dictation": "sha256:5e440d7e9394a55a",
           "Prompting examples for Chat": "sha256:efda6a4f1831a5f8",
           "Prompting for ChatGPT Work": "sha256:9d7b130ec1ae6819",
-          "Prompting Codex": "sha256:d0952caf5aa702cd"
+          "Prompting Codex": "sha256:d8c7a7cefbf83386"
         },
         "headings": [
           "Prompting overview",
@@ -1828,7 +1959,7 @@
           "How to use Plan Mode": "sha256:53cc6546f1da9534",
           "How to exit Plan Mode": "sha256:eecdd3e795f63793",
           "Tool Restrictions": "sha256:237779f8a2fd1f92",
-          "Customization and best practices": "sha256:4a0ad712ede4d6bf",
+          "Customization and best practices": "sha256:8332ff1acaf258ec",
           "Commands": "sha256:6dfd7fd893a316fe",
           "Planning workflows": "sha256:30dbedb67439ac82",
           "Automatic Model Routing": "sha256:db68bb7f94fb9b07",
@@ -1863,6 +1994,7 @@
     "kind": "tool",
     "aliases": [
       "cursor-agent",
+      "grok-build",
       "windsurf"
     ],
     "offers": [
@@ -1873,55 +2005,67 @@
     ],
     "sources": {
       "prompting": {
-        "url": "https://cursor.com/docs/agent/prompting",
+        "url": "https://docs.grok.com/build/agents-window/agent/prompting.md",
         "format": "md"
       },
       "rules": {
-        "url": "https://cursor.com/docs/rules",
+        "url": "https://docs.grok.com/build/agents-window/rules.md",
         "format": "md"
+      },
+      "working-with-agents": {
+        "url": "https://docs.grok.com/build/agents-window/learn/working-with-agents.md",
+        "format": "md",
+        "watch": [
+          "Writing effective prompts",
+          "Managing your context",
+          "Common failure pattern: scope creep"
+        ]
+      },
+      "plan-mode": {
+        "url": "https://docs.grok.com/build/agents-window/agent/plan-mode.md",
+        "format": "md",
+        "watch": [
+          "When to use plan mode",
+          "Starting over from a plan",
+          "Plan mode in the Terminal UI"
+        ]
       }
     },
     "fingerprints": {
       "prompting": {
         "sections": {
-          "@ mentions": "sha256:051c66bff1875189",
-          "Custom Modes": "sha256:59659df9af8ea9b1",
-          "Image input": "sha256:9fc01154d1895318",
-          "Voice input": "sha256:47b7e7ca9fd536df",
-          "Context usage": "sha256:0770e67b350c9242",
-          "Changing models": "sha256:85ea2edbd0677daa",
-          "Sitemap": "sha256:67cf6c8b4ed863f1"
+          "@ mentions": "sha256:306f3bd38e3cba28",
+          "Custom modes": "sha256:91b53157d69888f8",
+          "Image input": "sha256:8be99a3d2b2302cd",
+          "Voice input": "sha256:10815db4780fa44c",
+          "Context usage": "sha256:c8b551492201e4f7",
+          "Changing models": "sha256:aa6ee41331a86e51"
         },
         "headings": [
           "@ mentions",
-          "Custom Modes",
+          "Custom modes",
           "Image input",
           "Voice input",
           "Context usage",
-          "Changing models",
-          "Sitemap"
+          "Changing models"
         ]
       },
       "rules": {
         "sections": {
           "How rules work": "sha256:8d2b6bc5e232b9e4",
-          "Project rules": "sha256:462855a58ef9b7e6",
-          "Best practices": "sha256:b6cfd09c69ab5e0e",
-          "Rule file format": "sha256:d0239cd99a0576b4",
-          "Examples": "sha256:d40715de83a8a085",
-          "Team Rules": "sha256:ebc7ce15b71944ab",
-          "Importing rules from a repository": "sha256:99d75370e052e312",
-          "AGENTS.md": "sha256:499982a72dc9378f",
-          "User Rules": "sha256:b3c287566351b362",
-          "FAQ": "sha256:e20728d1a7fd3a0c",
-          "Related": "sha256:6cf8a748437dff04",
-          "Sitemap": "sha256:67cf6c8b4ed863f1"
+          "Project rules": "sha256:f27a24d1969433ca",
+          "How rules differ on the two surfaces": "sha256:b8fadd3a7b20784e",
+          "Best practices": "sha256:095a096bf233cc94",
+          "Rule file format": "sha256:121e3ea77f4f6451",
+          "Examples": "sha256:c6bde90230614895",
+          "Team rules": "sha256:f7dfafca1e049db2",
+          "Importing rules from a repository": "sha256:a05e2781840389e0",
+          "AGENTS.md": "sha256:9f942e9871fc1cb9",
+          "User rules": "sha256:433930ba6ac0db95",
+          "FAQ": "sha256:27275f32b1b901e5",
+          "Related": "sha256:a27b7d6fea153dd9"
         },
         "headings": [
-          "Project Rules",
-          "User Rules",
-          "Team Rules",
-          "AGENTS.md",
           "How rules work",
           "Project rules",
           "Rule file structure",
@@ -1929,30 +2073,51 @@
           "Referencing files from a rule",
           "Glob pattern examples",
           "Creating a rule",
+          "How rules differ on the two surfaces",
           "Best practices",
           "What to avoid in rules",
           "Rule file format",
           "Examples",
-          "Standards for frontend components and API validation",
-          "Templates for Express services and React components",
-          "Automating development workflows and documentation generation",
-          "Adding a new setting in Cursor",
-          "Team Rules",
-          "Managing Team Rules",
+          "Team rules",
+          "Managing team rules",
           "Activation and enforcement",
-          "Format and how Team Rules are applied",
+          "Format and how team rules are applied",
           "Importing rules from a repository",
           "AGENTS.md",
           "Improvements",
-          "Nested AGENTS.md support",
-          "User Rules",
+          "User rules",
           "FAQ",
-          "Why isn't my rule being applied?",
-          "Can rules reference other rules or files?",
-          "Can I create a rule from chat?",
-          "Do rules impact Cursor Tab or other AI features?",
-          "Related",
-          "Sitemap"
+          "Related"
+        ]
+      },
+      "working-with-agents": {
+        "sections": {
+          "Writing effective prompts": "sha256:1b5c16b98dd28ca3",
+          "Managing your context": "sha256:b402b78bde4b81ba",
+          "Common failure pattern: scope creep": "sha256:d7b3e87582b4abe4"
+        },
+        "headings": [
+          "What's an agent harness?",
+          "Writing effective prompts",
+          "Managing your context",
+          "Common failure pattern: scope creep",
+          "What's next"
+        ]
+      },
+      "plan-mode": {
+        "sections": {
+          "When to use plan mode": "sha256:edde10f80fcc6260",
+          "Starting over from a plan": "sha256:b2b22d2ff8bb0939",
+          "Plan mode in the Terminal UI": "sha256:f1adc7849da32cd1"
+        },
+        "headings": [
+          "Plan mode in the Agents Window",
+          "How it works",
+          "When to use plan mode",
+          "Starting over from a plan",
+          "Switching modes",
+          "Plan mode in the Terminal UI",
+          "Related"
         ]
       }
     }
@@ -1989,7 +2154,7 @@
           "Keep history relevant": "sha256:e8704e133895af10",
           "Review Copilot's output": "sha256:affd65dab1ba3fc5",
           "Follow good coding practices": "sha256:89de1181d7857238",
-          "Further reading": "sha256:b07ab8176ca66813"
+          "Further reading": "sha256:393d4eea0bf344e1"
         },
         "headings": [
           "Start general, then get specific",
@@ -2089,13 +2254,13 @@
     "fingerprints": {
       "prompting": {
         "sections": {
-          "Quick examples": "sha256:ce292fbee0b85dbb",
-          "Core principles": "sha256:ae2eb655075130be",
+          "Quick examples": "sha256:23a03eeea07ee3c6",
+          "Core principles": "sha256:6e8ee919e275ea2d",
           "Working with context": "sha256:f802fc011edc4ce3",
           "Debugging effectively": "sha256:45e7276068e08dca",
-          "Ask for guidance": "sha256:42760daf9c68855f",
+          "Ask for guidance": "sha256:f6260a58967b5d40",
           "Iterate on your prompts": "sha256:fb27f92bceee4afe",
-          "Summary": "sha256:10580fa0e98ad036"
+          "Summary": "sha256:2131b0c252cf9a97"
         },
         "headings": [
           "Quick examples",
@@ -2136,11 +2301,11 @@
         "sections": {
           "Instructions": "sha256:87896b40a8981dad",
           "Input": "sha256:fcd5a19eda2680ec",
-          "API Example": "sha256:687ea2e40309dc96",
+          "API Example": "sha256:be80b191f6df3e8a",
           "Best Practices": "sha256:2976f2e2e2c17f39",
           "Reading Sources from the Response": "sha256:532e146f9b6aedda",
           "Reduce Hallucinations": "sha256:ff14374b9e9d35c9",
-          "Use Parameters, Not Prose, for Hard Constraints": "sha256:59c6f4184c1472a4",
+          "Use Parameters, Not Prose, for Hard Constraints": "sha256:5f1a24ec68a61d51",
           "Next Steps": "sha256:0f30b63a51608e5b"
         },
         "headings": [
@@ -2156,7 +2321,7 @@
       },
       "prompt-the-agent": {
         "sections": {
-          "`instructions` vs `input`": "sha256:98d4c64c8984233c",
+          "`instructions` vs `input`": "sha256:fb19c579507b2cd9",
           "Ground the run": "sha256:d36a2d6710904843",
           "Read the sources back": "sha256:4c9a3a10a7df8e95",
           "Next steps": "sha256:7a02946d09bbbe4f"
@@ -2278,15 +2443,15 @@
     "fingerprints": {
       "image-generation": {
         "sections": {
-          "Model selection": "sha256:9c804bd64ddb489e",
-          "Image generation (text-to-image)": "sha256:030e788af1ddc124",
-          "Image editing (text-and-image-to-image)": "sha256:09fae12a88ee8e2a",
-          "Features of Nano Banana": "sha256:3f3e3903f2756ede",
+          "Model selection": "sha256:f640e6913daf9f6c",
+          "Image generation (text-to-image)": "sha256:1224c36719901894",
+          "Image editing (text-and-image-to-image)": "sha256:feb8cf7358f78b65",
+          "Features of Nano Banana": "sha256:b56e8e74302ca0c5",
           "Other image generation modes": "sha256:be51a7521f054466",
           "Generate images in batch": "sha256:d11daceb20beb5ea",
-          "Prompting guide and strategies": "sha256:87a27149d1bbe682",
-          "Limitations": "sha256:6c99ed926f599e99",
-          "Optional configurations": "sha256:7f632f4a07e7fe40",
+          "Prompting guide and strategies": "sha256:2c221c13100ee927",
+          "Limitations": "sha256:12fef23ec2c53583",
+          "Optional configurations": "sha256:dbdc583993a2f944",
           "When to use Imagen": "sha256:b090c31b47413ba4",
           "What's next": "sha256:3cbe0ba5d40758e8"
         },
@@ -2296,11 +2461,18 @@
           "Image editing (text-and-image-to-image)",
           "Multi-turn image editing",
           "Features of Nano Banana",
+          "Native alpha transparency",
+          "Layer decomposition",
+          "Object segmentation",
+          "Promptable dense visual perception",
+          "Direct upsampling",
+          "Layered SVG generation",
+          "Hard mask-based editing",
           "Use up to 14 reference images",
           "Grounding with Google Search",
-          "Grounding with Google Search for Images (Nano Banana 2.1 and 3.1 Flash)",
-          "Video-to-image generation (Nano Banana 2.1, 3.1 Flash, and 3.1 Flash Lite)",
-          "Generate images up to 4K resolution",
+          "Grounding with Google Search for images (Nano Banana 3, Nano Banana 2.1, and 3.1 Flash)",
+          "Video-to-image generation (Nano Banana 3, Nano Banana 2.1, 3.1 Flash, and 3.1 Flash Lite)",
+          "Generate images up to 8K resolution",
           "Other image generation modes",
           "Generate images in batch",
           "Prompting guide and strategies",
@@ -2338,17 +2510,17 @@
     "fingerprints": {
       "image-prompting": {
         "sections": {
-          "Overview": "sha256:127832303d28d246",
+          "Overview": "sha256:2c1a72a19124f250",
           "Choose a model": "sha256:6224aa08915012e5",
           "Model parameters": "sha256:2a81900db7f92e1d",
-          "Migrate an existing workflow": "sha256:474edfbf33129c7d",
+          "Migrate an existing workflow": "sha256:255abaf7004f3c70",
           "Prompting fundamentals": "sha256:57fa32b4f0a89b56",
-          "Generate images": "sha256:d692f7bb83bf0b1a",
-          "Edit images": "sha256:964652647a87290f",
+          "Generate images": "sha256:b9bb0f054158501c",
+          "Edit images": "sha256:f2db7830d8be7735",
           "Refine an image across turns": "sha256:67922b5b15dcc1b2",
           "More workflows": "sha256:93070b37ff631a79",
-          "Run a complete example": "sha256:61f068feeb930080",
-          "Check the result": "sha256:ef5360ef094cb725"
+          "Run a complete example": "sha256:69902f425dba2d4e",
+          "Check the result": "sha256:ef967dd89b43f35b"
         },
         "headings": [
           "Overview",
@@ -2428,8 +2600,6 @@
           "Overview",
           "Model parameters",
           "Overview",
-          "Model parameters",
-          "Overview",
           "Model parameters"
         ]
       }
@@ -2466,9 +2636,9 @@
     "fingerprints": {
       "prompt-basics": {
         "sections": {
-          "What is a Prompt?": "sha256:740847f47ac67081",
-          "Prompting Tips & Tricks": "sha256:881b86606d72afc9",
-          "Advanced Prompts": "sha256:d6634c24ead4dafc",
+          "What is a Prompt?": "sha256:54b69b800def5715",
+          "Prompting Tips & Tricks": "sha256:1ed9f08e94b50eb2",
+          "Advanced Prompts": "sha256:050d1a5ba62e6638",
           "More Prompt Help": "sha256:c2d15763c13bfb6f"
         },
         "headings": [
@@ -2494,25 +2664,21 @@
       },
       "versions": {
         "sections": {
-          "What are Versions?": "sha256:2a5a2949e7d76261",
-          "Setting a Version": "sha256:71c535acd5eb334a",
-          "V8.2": "sha256:4dc10efb983146b6",
-          "V8.1": "sha256:1bbc9e50ca9951f8",
+          "What Are Versions?": "sha256:2dc40366be032827",
+          "Setting a Version": "sha256:c9438680b3580b8a",
+          "V9": "sha256:b50294eb02ac69c2",
+          "V8.2": "sha256:243c039ba6f3df8f",
           "V7": "sha256:4f378807233f16ce",
-          "V6.1": "sha256:8f9246a1a74302e3",
-          "V6": "sha256:403fa7357c07f251",
-          "Niji 7": "sha256:e5f584a22b5e1e10"
+          "Niji 8": "sha256:e6c7f7461a20e001"
         },
         "headings": [
           "Explore and switch between Midjourney versions using the version parameter: --version or --v",
-          "What are Versions?",
+          "What Are Versions?",
           "Setting a Version",
+          "V9",
           "V8.2",
-          "V8.1",
           "V7",
-          "V6.1",
-          "V6",
-          "Niji 7"
+          "Niji 8"
         ]
       }
     }
@@ -2530,7 +2696,10 @@
       {
         "url": "https://aistudio.google.com/docs/omni.md",
         "format": "md",
-        "model_regex": "gemini-omni-\\d+(?:\\.\\d+)?-[a-z]+(?![\\w-]|\\.\\d)"
+        "model_regex": "gemini-omni-\\d+(?:\\.\\d+)?-[a-z]+(?![\\w-]|\\.\\d)",
+        "exclude": [
+          "gemini-omni-1.1-flash"
+        ]
       },
       {
         "url": "https://aistudio.google.com/docs/veo.md",
@@ -2569,7 +2738,7 @@
           "Text to video generation": "sha256:12b50c410d06b13a",
           "Control the aspect ratio": "sha256:29e9a80aca888ef4",
           "Control the resolution": "sha256:4e3f3ef375802249",
-          "Image to video generation": "sha256:2d61e9fba5adf2bc",
+          "Image to video generation": "sha256:a4cec47affdb364d",
           "Extending Veo videos": "sha256:f71b85c9a2c69e04",
           "Handling asynchronous operations": "sha256:0644d9db745a16e1",
           "Veo API parameters and specifications": "sha256:17776dc7d8606d3f",
@@ -2614,7 +2783,7 @@
           "Stateful video editing": "sha256:659e189a258f5ed5",
           "Retrieving videos with an URI": "sha256:bb34e2ad5e92b7c0",
           "Video extension": "sha256:0adf001185b7849f",
-          "Best practices": "sha256:f06ad353e06b83fc",
+          "Best practices": "sha256:9cc51fae0b278ab6",
           "Limitations": "sha256:c61c19d06c54b63a",
           "Technical details": "sha256:768eb9bab73a6785",
           "Gemini Omni Flash prompt guide": "sha256:5f0de39767793f02",
@@ -2655,7 +2824,7 @@
         "sections": {
           "Add start & end frames to your prompt": "sha256:0b150cc5f52e32c3",
           "Add characters to your prompt": "sha256:9c82cf32dff97ac9",
-          "Add visual references to your prompt": "sha256:1ae514d9432fa491",
+          "Add visual references to your prompt": "sha256:fb4b97888012b3bc",
           "Add voice references to your prompt": "sha256:d2a9a47258308d15",
           "Best practices & advanced tips when generating in Google Flow": "sha256:9b078ab38111db8d"
         },
@@ -2797,6 +2966,19 @@
           "5. 15-Second Long-Shot Generation",
           "Kling VIDEO 3.0 Model Pricing"
         ]
+      },
+      "kling-4-guide": {
+        "url": "https://kling.ai/quickstart/kling-4-model-user-guide",
+        "format": "html",
+        "until": "You might also like",
+        "watch": [
+          "1.2 Core Capabilities and Specifications",
+          "1.3 Kling 4.0 Flash",
+          "2.1 Choose a Creation Mode",
+          "2.2 Write Effective Prompts",
+          "3.1 Omni Reference",
+          "FAQ"
+        ]
       }
     },
     "fingerprints": {
@@ -2810,21 +2992,47 @@
           "Kling VIDEO 3.0 Model Pricing": "sha256:e37c209ad23e80be"
         },
         "headings": [
+          "Kling VIDEO 3.0 Capabilities Upgrade:",
+          "Kling VIDEO 3.0 Model Highlights",
           "1. Multi-Shot: AI Director Onboard, One-Click Cinematic Output",
           "2. World's First: Image-to-Video + Enhanced Subject Consistency, Core Elements Locked In",
           "3. Upgraded Native Audio Output with Character Referencing & More Languages",
           "4. Native-Level Text Output with Precise Lettering Capabilities",
           "5. 15-Second Generation: More Creativity per Output",
+          "Kling VIDEO 3.0 New Capabilities Guide",
           "1. Multi-Shot Narratives",
           "2. Image-to-Video & Element Reference",
           "3. Native Audio Output",
           "4. Native-Level Text Capabilities",
           "5. 15-Second Long-Shot Generation",
+          "Kling VIDEO 3.0 Model Pricing",
           "You might also like",
           "Kling Element Library User Guide",
           "KLING VIDEO O1 User Guide",
           "KLING O1 User Guide (Image O1)",
           "Kling AI Avatar 2.0 User Guide"
+        ]
+      },
+      "kling-4-guide": {
+        "sections": {
+          "1.2 Core Capabilities and Specifications": "sha256:78f9f8b3cda27f62",
+          "1.3 Kling 4.0 Flash": "sha256:4e52dc0701ff8bac",
+          "2.1 Choose a Creation Mode": "sha256:e012eeca22e1d420",
+          "2.2 Write Effective Prompts": "sha256:8836b72667f84b8d",
+          "3.1 Omni Reference": "sha256:2986b85ec9db356a",
+          "FAQ": "sha256:3ca56b50e99a7d09"
+        },
+        "headings": [
+          "Kling 4.0 Release Overview",
+          "1.1 Key Upgrades at a Glance",
+          "1.2 Core Capabilities and Specifications",
+          "1.3 Kling 4.0 Flash",
+          "Getting Started",
+          "2.1 Choose a Creation Mode",
+          "2.2 Write Effective Prompts",
+          "Features and Usage",
+          "3.1 Omni Reference",
+          "FAQ"
         ]
       }
     }
@@ -2851,7 +3059,7 @@
       "prompt-help": {
         "sections": {
           "Why does being specific matter so much?": "sha256:dd8c28936c47f684",
-          "Step 4: Bring the scene to life with video": "sha256:62a26d8aa5c6719e",
+          "Step 4: Bring the scene to life with video": "sha256:20ed9b4bb68d2abc",
           "How do I keep the same character across generations?": "sha256:ffcaaf00506cc83c",
           "What habits make any prompt better?": "sha256:27570bbf59436139",
           "How do I improve a result I don't like?": "sha256:c6fd0c1cc3c558ee"
@@ -2866,8 +3074,7 @@
           "How do I keep the same character across generations?",
           "What habits make any prompt better?",
           "How do I improve a result I don't like?",
-          "Need inspiration?",
-          "Related articles"
+          "Need inspiration?"
         ]
       }
     }
@@ -2977,12 +3184,12 @@
     "fingerprints": {
       "tools-agent": {
         "sections": {
-          "Node parameters": "sha256:f8bd915790573745",
-          "Node options": "sha256:b99ee7c6f4207ea3",
-          "Templates and examples": "sha256:22848961d63ec17d",
-          "Dynamic parameters for tools with `$fromAI()`": "sha256:61bc9119a176b4fc",
-          "Human review for tool calls": "sha256:b0be0b7629bc4775",
-          "Common issues": "sha256:04a64ce2c4c6ac32"
+          "Node parameters": "sha256:544e6ad76eeb593a",
+          "Node options": "sha256:9f92fff1cd9d0f65",
+          "Templates and examples": "sha256:1d6e25ad35486414",
+          "Dynamic parameters for tools with `$fromAI()`": "sha256:1b8a21b88b3515fd",
+          "Human review for tool calls": "sha256:85acc5a1dd752206",
+          "Common issues": "sha256:132d77d899585a7d"
         },
         "headings": [
           "Node parameters",
@@ -3035,14 +3242,14 @@
     "fingerprints": {
       "agent": {
         "sections": {
-          "Step 1: Start with a prompt": "sha256:c71a650de8bcb2ab",
+          "Step 1: Start with a prompt": "sha256:74ba5ddec5aa548a",
           "Choose how you want to create": "sha256:eb5631e8ba228608",
           "Step 2: Answer a few quick questions": "sha256:7b3d19c8ba539957",
           "Step 3: Review the plan": "sha256:6fd7d9488bbf2a34",
-          "Step 4: Let the agent build": "sha256:0a7e9c824232dcd1",
-          "How do I make changes?": "sha256:07ea7216671d00a1",
+          "Step 4: Let the agent build": "sha256:eae5d50abb1dab60",
+          "How do I make changes?": "sha256:d80348d01b709e8a",
           "Can I change the look without starting over?": "sha256:f09c1c702497cf17",
-          "FAQs & Common Issues": "sha256:cddfd93ac0d3dc63"
+          "FAQs & Common Issues": "sha256:9f93ae808e155f71"
         },
         "headings": [
           "Step 1: Start with a prompt",
@@ -3055,7 +3262,7 @@
       "api-parameters": {
         "sections": {
           "Quick reference": "sha256:5f78f9db9008032c",
-          "Top-level parameters": "sha256:a3503d196bd85be9"
+          "Top-level parameters": "sha256:dd064470e31ddb38"
         },
         "headings": [
           "Quick reference",
@@ -3150,7 +3357,7 @@
       "models": {
         "sections": {
           "Current models": "sha256:515f188421f139fd",
-          "Context length": "sha256:b36be489f7c8f045",
+          "Context length": "sha256:fb7c5df83a39e4a7",
           "Rate limits": "sha256:fa774f0a3743ece3",
           "Aliases": "sha256:b7adf3f5ac6f3ebe",
           "Customizing Jev": "sha256:1b4290fe340037a2",
@@ -3173,12 +3380,12 @@
           "Ask for one snap judgment per question": "sha256:eadad308b8606942",
           "Define a question": "sha256:48a049fa20a93d11",
           "Choose a question type": "sha256:87cb395ddbccc392",
-          "What comes back": "sha256:835aa770fdfdd7c6",
+          "What comes back": "sha256:a7564e0342afddb3",
           "Reference specific fields": "sha256:74300b886fe32be9",
           "Ask multiple questions together": "sha256:1847ded4c3cf91d3",
           "Ask speculative questions": "sha256:1ace127427f5c52a",
           "Split a complex judgment into several questions": "sha256:7bb81c36a650fd40",
-          "When one question depends on another": "sha256:9d6a4d52ae052022",
+          "When one question depends on another": "sha256:cfbbcc3ca4ae0a48",
           "How many questions you can ask": "sha256:d77160e98c9eb5e2"
         },
         "headings": [
@@ -3208,25 +3415,37 @@
     ],
     "sources": {
       "bots": {
-        "url": "https://docs.x.ai/grok-bot/bots",
+        "url": "https://docs.grok.com/grok-bot/bots.md",
         "format": "md"
       },
       "overview": {
-        "url": "https://docs.x.ai/grok-bot/overview",
+        "url": "https://docs.grok.com/grok-bot/overview.md",
         "format": "md"
+      },
+      "chat": {
+        "url": "https://docs.grok.com/grok-bot/chat-and-collaboration.md",
+        "format": "md",
+        "watch": [
+          "Message a Bot",
+          "Review a draft before it is sent",
+          "Redirect work in progress",
+          "Direct a message",
+          "Let Bots hand work off",
+          "Keep conversations effective"
+        ]
       }
     },
     "fingerprints": {
       "bots": {
         "sections": {
           "Create a Bot": "sha256:616d64d07cb7e5e6",
-          "Your primary Bot": "sha256:6eb3830e73edca1a",
-          "Edit a Bot": "sha256:cfa159c1991dc379",
+          "Your primary Bot": "sha256:49dbcec995bdd800",
+          "Edit a Bot": "sha256:8ee8459e60d32ba5",
           "Organize your roster": "sha256:41917826ba5dbc23",
           "Share a Bot": "sha256:625b3c18dad5ab02",
           "Add a Bot from a template": "sha256:a25659e8703e82a4",
-          "Delete a Bot": "sha256:34c93613f7200395",
-          "What a Bot remembers": "sha256:0105c0a4b2b4715c"
+          "Delete a Bot": "sha256:48cac7eaa6196d03",
+          "What a Bot remembers": "sha256:4615d1e44f050301"
         },
         "headings": [
           "Create a Bot",
@@ -3249,16 +3468,49 @@
       },
       "overview": {
         "sections": {
-          "An entire team of bots": "sha256:c37bd25a20ce8d6c",
           "What makes Grok Bot different": "sha256:17e5da819597f1fa",
-          "Prebuilt bots to get started": "sha256:5b8df24f22df30f3",
-          "Popular guides": "sha256:8250af623d8a1739"
+          "Connect the tools you use every day": "sha256:07ad868682990300",
+          "Prebuilt bots to get started": "sha256:5bd5f7997da7e8bb",
+          "Popular guides": "sha256:bf75af486e0f0acd",
+          "Explore the Grok Bot documentation": "sha256:f30003736f95d9d0"
         },
         "headings": [
-          "An entire team of bots",
           "What makes Grok Bot different",
+          "Connect the tools you use every day",
           "Prebuilt bots to get started",
-          "Popular guides"
+          "Popular guides",
+          "Explore the Grok Bot documentation"
+        ]
+      },
+      "chat": {
+        "sections": {
+          "Message a Bot": "sha256:ce157e47a30c1eee",
+          "Review a draft before it is sent": "sha256:2315a61b7f1f4674",
+          "Redirect work in progress": "sha256:47e82e308e249eba",
+          "Direct a message": "sha256:0e98314339c32be8",
+          "Let Bots hand work off": "sha256:3ba0504722a4ab42",
+          "Keep conversations effective": "sha256:9cea9146508b31c8"
+        },
+        "headings": [
+          "Message a Bot",
+          "Dictate a message",
+          "Play a voice memo",
+          "Start a voice chat",
+          "Review a draft before it is sent",
+          "Redirect work in progress",
+          "Chat in X chat",
+          "Shop with a Bot",
+          "Book a hotel",
+          "Have a Bot make a phone call",
+          "Start a group chat",
+          "Direct a message",
+          "Keep replies in the group",
+          "Stop Bots from messaging each other",
+          "Let Bots hand work off",
+          "Use threads and reactions",
+          "Find prior work",
+          "Keyboard shortcuts",
+          "Keep conversations effective"
         ]
       }
     }
@@ -3398,7 +3650,8 @@
         "format": "html",
         "watch": [
           "Prompt engineering and evaluations for research agents"
-        ]
+        ],
+        "until": "Want to learn more?"
       }
     },
     "fingerprints": {
@@ -3414,11 +3667,7 @@
           "Effective evaluation of agents",
           "Production reliability and engineering challenges",
           "Conclusion",
-          "Appendix",
-          "Want to learn more?",
-          "Authors & acknowledgements",
-          "Contributors",
-          "Acknowledgements"
+          "Appendix"
         ]
       }
     }
@@ -3444,13 +3693,13 @@
     "fingerprints": {
       "signs-of-ai-writing": {
         "sections": {
-          "High density of \"AI vocabulary\" words": "sha256:6f226cb1fc61e767",
-          "Negative parallelisms": "sha256:fd947d38682e4223",
+          "High density of \"AI vocabulary\" words": "sha256:b23b1f81e8200911",
+          "Negative parallelisms": "sha256:7d2666d7073b3b0a",
           "Rule of three": "sha256:07d4116c52fd55c7",
-          "Superficial analyses": "sha256:ada847aff9a2bafa",
+          "Superficial analyses": "sha256:74b2aee73bba61bd",
           "Promotional and advertisement-like language (2023–2025)": "sha256:69f4c2a026490781",
-          "Collaborative communication": "sha256:0668ea7875a84c0b",
-          "Undue emphasis on notability, attribution, and media coverage": "sha256:dab7bec0910a3bed"
+          "Collaborative communication": "sha256:77bf5ab336c4d9b5",
+          "Undue emphasis on notability, attribution, and media coverage": "sha256:fdf71c9d3c5cd60a"
         },
         "headings": [
           "Caveats",

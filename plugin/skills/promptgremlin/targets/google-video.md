@@ -1,7 +1,7 @@
 ---
 family: google-video
 kind: tool
-last_verified: 2026-11-11
+last_verified: 2026-12-11
 sources: [veo, omni, flow]
 ---
 ## All models
@@ -13,7 +13,7 @@ sources: [veo, omni, flow]
 - On-screen text: quote the exact words, including signs or plates that would appear anyway. (omni#Text in videos)
 - Omni responds to quality cues: ask for rich micro-detail, specific costume and object description, and a lived-in background. (omni#Meta prompting)
 - Image-to-video: name the camera move, subject motion, and environment effects, not "make it move". (omni#Image to video generation)
-- Flow: `@Name` calls a saved character (`@me` = your avatar); frames and ingredients are picked in the model menu. Describe the transition between start and end frames and how each ingredient is used. (flow#Add start & end frames to your prompt, #Add characters to your prompt, #Add visual references to your prompt)
+- Flow: `@Name` calls a saved character (`@me` = your avatar) or an uploaded asset by its name; frames and ingredients are picked in the model menu. Describe the transition between start and end frames and how each ingredient is used. (flow#Add start & end frames to your prompt, #Add characters to your prompt, #Add visual references to your prompt)
 - Flow ingredients: subjects on plain backgrounds, no stray subjects in style or location refs, one consistent look; mention every input and never contradict it. `@Voice: Name` works only with ingredients on Omni Flash. (flow#Best practices & advanced tips when generating in Google Flow, #Add voice references to your prompt)
 
 ## gemini-omni-1-2-flash
@@ -21,10 +21,6 @@ sources: [veo, omni, flow]
 - Edits: one short instruction per turn plus "Keep everything else the same"; long ones cause stray changes. (omni#Prompts for editing)
 - Say in plain words what each input is for; control tags like `<FIRST_FRAME>` are deprecated. Up to 6 reference images; reference videos (3s, new clips only): 3 for clips up to 10s, 1 above. No audio refs or voice edits. (omni#Tasks parameter, #Limitations)
 - Extension: +3 to 10s per turn to 30s total, from the last 10s; re-describe anything seen only earlier, say if the scene continues or cuts and what the audio does; 0s is the new part's start. (omni#Prompts for extending a video, #Extension constraints and guidelines)
-
-## gemini-omni-1-1-flash
-- Previous version: from 2026-12-03 requests to this id route to 1.2. Write the prompt as for 1.2, with plain-language input roles and no control tags. (hand-written: omni page intro; omni#Tasks parameter)
-- The page now documents only 1.2; whether 1.1 accepts `duration` up to 15s, six reference images, or the 30s extension cap is not stated (unverified). (hand-written)
 
 ## veo-3-1-generate-preview
 - Preview, shut down in the Gemini API on 2026-10-22. Prompt text up to 1,024 tokens. `durationSeconds` "4", "6", "8"; 8 is required with 1080p, 4k, extension, or reference images. (veo#Model versions, #Veo API parameters and specifications; hand-written: shut-down notice)

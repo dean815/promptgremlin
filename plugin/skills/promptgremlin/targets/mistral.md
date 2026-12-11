@@ -1,7 +1,7 @@
 ---
 family: mistral
 kind: family
-last_verified: 2026-11-11
+last_verified: 2026-12-11
 sources: [prompting, reasoning]
 ---
 ## All models
@@ -23,7 +23,7 @@ sources: [prompting, reasoning]
 - Le Chat and other apps: no control documented. (hand-written)
 
 ## mistral-large-4
-- Current flagship: state-of-the-art open-weight general-purpose multimodal model. (lineup page)
+- Current flagship: Mistral's most capable model, listed for agentic coding and cybersecurity. (lineup page)
 - API id `mistral-large-4` or `mistral-large-4-0`. It rejects `none`, `minimal`, `xhigh`, and `max`; set `high` explicitly as the starting point and step down to `medium` or `low` when tokens or latency matter. The preview's `none` is now `low`. (reasoning#Mistral Large 4 reasoning effort)
 - Nothing model-specific is published on prompting, so use the family-wide rules above; keep prompts self-contained and re-test after switching from Large 3. (hand-written)
 

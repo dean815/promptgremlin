@@ -1,7 +1,7 @@
 ---
 family: meta
 kind: family
-last_verified: 2026-11-11
+last_verified: 2026-12-11
 sources: [reasoning, glimmer-prompting, llama-prompting]
 ---
 ## All models
@@ -16,7 +16,7 @@ sources: [reasoning, glimmer-prompting, llama-prompting]
 - Llama 4 uses its own chat template; let the serving stack apply it. Its reasoning controls were not fetched. (hand-written)
 
 ## Effort
-- Wonder, Spark, and Ember API: `reasoning_effort` on Chat Completions, `reasoning.effort` on Responses: `minimal`, `low`, `medium`, `high`, `xhigh`, `max`. Map low, medium, high directly; max to `max` on `muse-wonder-1-0`, `muse-ember-1-0`, or Standard `muse-spark-1-3`, else `xhigh`. Default: `max` on Wonder and Ember, `high` on Spark. (reasoning#How it works)
+- Wonder, Spark, and Ember API: `reasoning_effort` on Chat Completions, `reasoning.effort` on Responses: `minimal`, `low`, `medium`, `high`, `xhigh`, `max`. Map low, medium, high directly; max to `max` on `muse-wonder-1-0`, any Ember, or Standard `muse-spark-1-3`, else `xhigh`. Default: `max` on Wonder and Ember, `high` on Spark. (reasoning#How it works)
 - Muse Glimmer (self-hosted): `reasoning_strength` argument to `apply_chat_template`: `low`, `medium`, `high` (default), `xhigh`. (glimmer-prompting#Reasoning and chain-of-thought)
 - Meta AI app: no control documented. (hand-written)
 
@@ -35,8 +35,12 @@ sources: [reasoning, glimmer-prompting, llama-prompting]
 ## muse-spark-1-1
 - Original version, Standard tier only; same context and modalities. No `max`; for new work prefer 1.3. (lineup page; reasoning#How it works)
 
+## muse-ember-1-1
+- Latest Ember and the recommended Ember version: better agentic task completion, coding subtasks, and document and image understanding than 1.0. The efficient execution model, Standard mode only: built for bounded work repeated at volume (sub-agent tasks, tool calls, routing, the same job over many images, files, or records). Let Wonder or Spark plan and hand Ember one narrow, self-contained task per request with a fixed output shape. Accepts text, image, video, audio, PDF; context 1,048,576 tokens. (lineup page; hand-written for the task shape)
+- Supports `max`, which is also its default, so ask for low effort on routing and classification. Same request body as Spark and Ember 1.0. (reasoning#How it works; lineup page)
+
 ## muse-ember-1-0
-- The efficient execution model, Standard mode only: built for bounded work repeated at volume (sub-agent tasks, tool calls, routing, the same job over many images, files, or records). Let Wonder or Spark plan and hand Ember one narrow, self-contained task per request with a fixed output shape. Accepts text, image, video, audio, PDF. (lineup page; hand-written for the task shape)
+- Original Ember version; for new work prefer 1.1. The efficient execution model, Standard mode only: built for bounded work repeated at volume (sub-agent tasks, tool calls, routing, the same job over many images, files, or records). Let Wonder or Spark plan and hand Ember one narrow, self-contained task per request with a fixed output shape. Accepts text, image, video, audio, PDF. (lineup page; hand-written for the task shape)
 - Supports `max`, which is also its default, so ask for low effort on routing and classification. Same request body as Spark. (reasoning#How it works; lineup page)
 
 ## muse-glimmer

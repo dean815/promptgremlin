@@ -71,4 +71,4 @@ is the checklist.
   list is checked off.
 
 ## Sources
-Watched through the target's own notes: Claude Code, Codex, Cursor and Copilot best-practice pages (run for whichever target the prompt is for).
+Watched through the target's own notes: Claude Code, Codex, Cursor (Grok Build) and Copilot best-practice pages (run for whichever target the prompt is for).

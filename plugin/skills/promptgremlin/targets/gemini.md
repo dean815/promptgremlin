@@ -1,8 +1,8 @@
 ---
 family: gemini
 kind: family
-last_verified: 2026-11-11
-sources: [prompting-strategies, latest-model, whats-new-4, whats-new-3-8, whats-new-3-5, thinking]
+last_verified: 2026-12-11
+sources: [prompting-strategies, latest-model, whats-new-4, whats-new-4-neon, whats-new-4-hydrogen, whats-new-3-8, whats-new-3-5, thinking]
 ---
 ## All models
 - Be brief and direct. Gemini 3.x and 4 reason internally, and long persuasive or elaborate prompt machinery written for older models can make them over-analyze. State the goal, constraints, and output shape once. (whats-new-3-5#Prompting best practices, prompting-strategies#Core prompting principles)
@@ -17,22 +17,32 @@ sources: [prompting-strategies, latest-model, whats-new-4, whats-new-3-8, whats-
 - Tool results: extra instructions for the model go at the end of the function response text, after two line breaks, not as separate parts. (whats-new-3-5#Inline instructions in function responses)
 
 ## Effort
-- API: `thinking_level`, values `minimal`, `low`, `medium`, `high`. Map low to `low`, medium to `medium`, high and max to `high`. Defaults: `medium` on Gemini 4 and 3.8/3.6 Flash, `minimal` on Flash-Lite, `high` on 3.1 Pro and 3 Flash Preview. Per-model levels are in each section. (thinking#Controlling thinking)
+- API: `thinking_level`, values `minimal`, `low`, `medium`, `high`, `xhigh`. Map low to `low`, medium to `medium`, high to `high`, max to `xhigh` on Neon and Hydrogen, else `high`. Supported levels and the default differ by model; each section lists them. (thinking#Controlling thinking, #Understanding thinking levels)
 - To save tokens, lower the level rather than setting a small `max_output_tokens`, which truncates mid-thought. (thinking#Token limits and `max_output_tokens`)
 - Gemini app: no source documents a thinking control; use a plain "think hard" line when needed. (hand-written)
 
 ## gemini-4-carbon
-- Flagship and deepest reasoner: more thinking per turn to explore and self-check, so slower and costlier than Argon. Pick it for root-cause debugging, architecture, dense multimodal synthesis, proofs, and security audits. (whats-new-4#Choosing between Carbon, Argon, and other models)
+- Flagship and deepest reasoner: more thinking per turn to explore and self-check, so slower and costlier per turn. Pick it for root-cause debugging, architecture, dense multimodal synthesis, proofs, and security audits. (whats-new-4#Choosing between Carbon, Neon, Hydrogen, and other models)
 - Levels: `low`, `medium` (default), `high`; no `minimal`. `low` for simple or cost-sensitive work, `high` for hard math, science, and the toughest code. (whats-new-4#Understanding thinking levels)
 - `max_output_tokens` caps thinking plus answer: leave it unset or at 32,768+. Answers over 64K tokens need `background: true` and a higher cap. (whats-new-4#Larger output and long decode)
 - No watched page has Gemini 4 prompt advice; All models rules are assumed to apply (unverified). (hand-written)
 
+## gemini-4-neon
+- Sits between Hydrogen and Carbon: for complex software engineering, knowledge work, and science where fast task completion matters. Paid tier only. (whats-new-4-neon#Choosing between Neon, Carbon, Hydrogen, and other models, #What's new in Gemini 4 Neon)
+- Levels: `low`, `medium`, `high` (default), `xhigh`; no `minimal`. `low` for cost- and latency-bound work, `medium` for interactive coding and chat, `xhigh` only for hard multi-step problems where `high` falls short. Leave `max_output_tokens` unset or at 65,536. (whats-new-4-neon#Understanding thinking levels, #Setting output token limits)
+- Never prompt it to emit raw-text JSON tool calls with no tools declared (`MALFORMED_FUNCTION_CALL`); declare tools or use structured output. (whats-new-4-neon#Migrate from Gemini 3 and earlier)
+
+## gemini-4-hydrogen
+- The default general-purpose model: everyday coding, tool-using agents, multimodal documents, parallel subagents. (whats-new-4-hydrogen#Choosing between Hydrogen, Carbon, Neon, and other models)
+- Levels: `low`, `medium`, `high` (default), `xhigh`; no `minimal`. `low` for cost- and latency-bound work, `medium` for interactive coding and chat, `xhigh` only for hard multi-step problems where `high` falls short; it can overthink simpler prompts. Leave `max_output_tokens` unset or at 65,536. (whats-new-4-hydrogen#Understanding thinking levels, #Setting output token limits)
+- Never prompt it to emit raw-text JSON tool calls with no tools declared (`MALFORMED_FUNCTION_CALL`); declare tools or use structured output. (whats-new-4-hydrogen#Migrate from Gemini 3.8 Flash and earlier)
+
 ## gemini-4-argon
-- The efficient Gemini 4 model: same context window, tools, and thinking levels as Carbon, with faster replies and fewer thinking tokens per turn. Use it for interactive coding, day-to-day feature work, and fast production loops; move to Carbon when depth matters more than speed. (whats-new-4#Choosing between Carbon, Argon, and other models)
+- Deprecated. From December 15, 2026, API requests to `gemini-4-argon` route to `gemini-4-carbon`, which spends more thinking tokens per turn on complex tasks. Write new prompts for Carbon, or for Neon or Hydrogen where speed matters. (whats-new-4#Migrate from Gemini 4 Argon)
 - Levels: `low`, `medium` (default), `high`; no `minimal`. Level and output-limit advice is the same as Carbon's. (thinking#Controlling thinking; hand-written: Argon guide, not watched)
 
 ## gemini-3-8-flash
-- The default general-purpose model, tuned for long software-engineering, agent, and enterprise work. Levels: `low`, `medium` (default), `high`. `minimal` is not supported; never emit it. (latest-model#Latest models across modalities, thinking#Controlling thinking)
+- The most capable Flash model, built for long software-engineering, agent, and enterprise work; the default general-purpose model is now `gemini-4-hydrogen`. Levels: `low`, `medium` (default), `high`. `minimal` is not supported; never emit it. (whats-new-3-8#New model, latest-model#Latest models across modalities, thinking#Controlling thinking)
 - Use `low` for latency-bound jobs such as drafts, live chat, or quick analysis; `medium` for complex code and agents; `high` for math and hard multi-step reasoning. (whats-new-3-8#Understanding reasoning levels)
 - It spends more tokens on long tasks by design (small reasoning steps, iterative tool calls, self-checking); for everyday tasks lower the effort, or use 3.6 Flash. (whats-new-3-8#What's new in Gemini 3.8 Flash)
 

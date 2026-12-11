@@ -421,6 +421,26 @@ def test_validate_rejects_missing_flagship_and_changed_licence():
     assert any("lmarena:text" in e for e in B.validate(thin, flagships))
 
 
+def test_a_new_flagship_the_arena_has_not_ranked_is_a_flag_not_a_failure():
+    """A vendor's new flagship reaches the notes before the Arena lists it. With a published
+    snapshot to compare against, a flagship that never had an Arena row is flagged and the
+    build goes on; one that had a row and lost it still fails."""
+    snap = B.build(_inputs(), ALIASES, [], TODAY)
+    new = {"openai": "gpt-9-nova"}
+    assert B.unranked_flagships(snap, new, snap) == ["FLAGSHIP-UNRANKED openai gpt-9-nova"]
+    assert B.validate(snap, new, snap) == []
+    # No published snapshot to compare with: stay strict.
+    assert B.unranked_flagships(snap, new) == []
+    assert any("gpt-9-nova" in e for e in B.validate(snap, new))
+    # Ranked before, gone now: an error, and no flag.
+    lost = json.loads(json.dumps(snap))
+    lost["models"]["gpt-6-astra"]["metrics"] = {}
+    ranked = {"openai": "gpt-6-astra"}
+    assert B.unranked_flagships(lost, ranked, snap) == []
+    assert any("gpt-6-astra has no Arena row" in e for e in B.validate(lost, ranked, snap))
+    assert B.unranked_flagships(snap, ranked, snap) == [] and B.validate(snap, ranked, snap) == []
+
+
 def test_cli_fixture_build_writes_no_livebench_metrics():
     out = Path(tempfile.mkdtemp()) / "sb.json"
     # The recordings hold the flagships of their day; a later notes refresh must not fail this.

@@ -1,11 +1,11 @@
 ---
 family: kimi
 kind: family
-last_verified: 2026-11-11
-sources: [best-practice, effort, k3-quickstart, thinking]
+last_verified: 2026-12-11
+sources: [best-practice, effort, k3-1-pro-quickstart, k3-quickstart, thinking]
 ---
 ## All models
-- Moonshot publishes one generic prompt best-practice page (not per model) plus thinking and effort docs. Model sections draw on the thinking, effort, and K3 quickstart pages and the lineup page; anything past those is hand-written. (hand-written: no per-model guide; best-practice, effort, k3-quickstart, thinking)
+- Moonshot publishes one generic prompt best-practice page (not per model) plus thinking and effort docs. Model sections draw on the thinking, effort, and K3 and K3.1 Pro quickstart pages and the lineup page; anything past those is hand-written. (hand-written: no per-model guide; best-practice, effort, k3-quickstart, k3-1-pro-quickstart, thinking)
 - Say what you want in detail, including audience, format, and length. The model cannot guess, so a vague request gets a generic answer. (best-practice#Write Clear Instructions)
 - Put the role and standing rules in the system message and the material to process in the user message. (best-practice#Requesting the Model to Assume a Role)
 - Delimit distinct inputs with triple quotes, XML tags, or headings, and when steps matter, write them out in order. (best-practice#Using Delimiters, #Clearly Define the Steps)
@@ -23,7 +23,7 @@ sources: [best-practice, effort, k3-quickstart, thinking]
 
 ## kimi-k3-1-pro
 - Flagship thinking model: reasoning and Preserved Thinking are always on, and `reasoning_content` may come back beside the answer. Never send a `thinking` parameter; set only `model` and, if wanted, `reasoning_effort`. (thinking#Choose the right thinking model, #Call kimi-k3.1-pro)
-- It has its own quickstart, which is not a watched source: a post-trained K3 with 1M context and the same limits as K3 (fixed sampling, 131,072 default output cap, no public image URLs), pitched at coding, 3D creation, and financial research. The K3 notes below carry over. (hand-written: K3.1 Pro quickstart)
+- A post-trained K3 with 1M context and the same limits as K3 (fixed sampling, 131,072 default output cap, no public image URLs), pitched at coding, 3D creation, and financial research. The K3 notes below carry over. (k3-1-pro-quickstart#Overview, #Important limits)
 
 ## kimi-k3
 - Previous-generation flagship, still served: 2.8T parameters, native vision, 1M context; built for long-horizon coding with little supervision, knowledge work, and reasoning. Output cap defaults to 131,072 tokens and can be raised to 1,048,576. (k3-quickstart#Overview, #Important limits)

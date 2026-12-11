@@ -1,7 +1,7 @@
 ---
 family: claude-code
 kind: tool
-last_verified: 2026-11-11
+last_verified: 2026-12-11
 sources: [best-practices]
 ---
 ## All models

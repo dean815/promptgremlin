@@ -137,7 +137,8 @@ Tools and products (a tool that sits on a model family also loads that family's 
 - `claude-code`: `cc` (also loads `anthropic` notes)
 - `codex`: `codex-cli`, `openai-codex` (also loads `openai` notes)
 - `gemini-cli`: `gemini-code` (also loads `gemini` notes)
-- `cursor`: `cursor-agent`, `windsurf`
+- `cursor`: `cursor-agent`, `grok-build`, `windsurf` (Cursor is now the Agents Window of Grok Build;
+  the notes cover it and the `grok` terminal tool)
 - `copilot`: `github-copilot`
 - `lovable`: `lovable-dev`
 - `replit`: `replit-agent`
@@ -192,11 +193,11 @@ Full details: [PRIVACY.md](https://github.com/dean815/promptgremlin/blob/main/PR
     sites: Wikipedia (`en.wikipedia.org`, for drafts) and Hugging Face
     (`huggingface.co`, for Qwen's model card). The full set of hosts:
     `academy.claude.com`, `aistudio.google.com`, `api-docs.deepseek.com`,
-    `claude.com`, `code.claude.com`, `cursor.com`,
+    `claude.com`, `code.claude.com`,
     `dev.meta.ai`, `developers.gamma.app`, `developers.openai.com`,
-    `docs.github.com`, `docs.lovable.dev`, `docs.midjourney.com`,
+    `docs.github.com`, `docs.grok.com`, `docs.lovable.dev`, `docs.midjourney.com`,
     `docs.mistral.ai`, `docs.n8n.io`, `docs.perplexity.ai`, `docs.replit.com`,
-    `docs.typesafe.ai`, `docs.x.ai`, `docs.z.ai`, `elevenlabs.io`,
+    `docs.typesafe.ai`, `docs.z.ai`, `elevenlabs.io`,
     `en.wikipedia.org`, `geminicli.com`, `help.gamma.app`, `help.runwayml.com`,
     `higgsfield.ai`, `huggingface.co`, `kling.ai`, `learn.chatgpt.com`,
     `manus.im`, `platform.claude.com`, `platform.kimi.ai`,

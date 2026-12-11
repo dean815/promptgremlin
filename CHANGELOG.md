@@ -17,6 +17,25 @@ New target: Claude Duet, Anthropic's proactive work agent (`claude-duet`, alias 
 - Three more hosts: `academy.claude.com`, `support.claude.com` and `claude.com`. The user agent
   is now `promptgremlin/3.5`.
 
+Notes refresh: 26 targets re-read against the vendors' pages of 2026-12-11; all 35 check clean.
+- New models in the notes: GPT-6.3 Astra and GPT-6.2 Sol, Gemini 4 Neon and Hydrogen, GLM-5.4,
+  Muse Ember 1.1, Midjourney V9 and Nano Banana 3. Retired: GPT-6 Astra, GPT-6.1 Sol, Midjourney
+  V8.1 and Gemini Omni 1.1 Flash. Gemini 4 Argon is marked deprecated: Google routes it to Carbon
+  from 2026-12-15.
+- Cursor is now Grok Build. The `cursor` notes cover its Agents Window (the former Cursor app)
+  and its `grok` terminal tool, and `grok-build` is an alias; the key stays `cursor`.
+- xAI's and Cursor's docs moved to `docs.grok.com`, so `docs.x.ai` and `cursor.com` leave the host
+  list. Mistral's prompting and reasoning pages moved within its site.
+- Newly watched pages, with notes rewritten from them: Grok's best-practices guide, Grok Bot's
+  messaging page, Grok Build's prompt-writing and plan-mode pages, OpenAI's GPT-6 and GPT-6.2
+  guides and its reasoning guide, the Gemini 4 Neon and Hydrogen pages, the GLM-5.4 page and the
+  Kling 4.0 guide. The Kling notes now lead with Kling 4.0. Codex's best-practices page is read
+  as markdown, without the site menu.
+- The flagship pick is fixed for Gemini (Carbon) and Mistral (Large 4), and a link anchor is no
+  longer read as a Gemini model.
+- Scoreboard build: a new flagship the Arena hasn't ranked yet (GPT-6.3 Astra today) is flagged
+  `FLAGSHIP-UNRANKED` instead of failing the daily build. A flagship that loses its row still fails.
+
 ## 3.4.3
 
 The daily scoreboard build is green again.
