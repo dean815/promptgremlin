@@ -1,5 +1,62 @@
 # Changelog
 
+## 3.5.0
+
+New target: Claude Duet, Anthropic's proactive work agent (`claude-duet`, alias `duet`).
+- Notes from Anthropic's Academy tutorial, the Help Center's getting-started article and the
+  Duet safety article: hand over a responsibility in a short message, say what comes back for
+  approval, what a standing rule can't cover, which private details it never sends, and what is
+  out of its reach. Anthropic has published no prompting guide for Duet, and the notes say so.
+- The Claude model counts too. A Duet briefing adds the `anthropic` notes for Opus 5.5, Duet's
+  default, or for Fable 5.2 when you name it. A model Duet doesn't run gets a `NOT OFFERED` flag.
+- Model suggestions for Duet compare only those two models, recommend the default, and add a
+  "Tool default" line, since not every plan can switch.
+- A source can name the heading where its article ends (`until`), so a page's weekly "related
+  articles" list isn't read as a change. Headings lose icon-font glyphs (Claude Academy's anchor
+  links), as they already lost zero-width characters.
+- Three more hosts: `academy.claude.com`, `support.claude.com` and `claude.com`. The user agent
+  is now `promptgremlin/3.5`.
+
+Notes refresh: every target checked against the vendors' pages of 2026-12-11; all 35 check clean.
+- New models in the notes: GPT-6.3 Astra, GLM-5.4 (now with its own block), Muse Ember 1.1,
+  Midjourney V9 and Nano Banana 3. Retired: GPT-6.2 Astra, Midjourney V8.1 and Gemini Omni 1.1
+  Flash.
+- OpenAI's latest-model guide now covers GPT-6.3. The notes keep each generation's advice in its
+  own model block, and the GPT-6 and GPT-6.2 guides and the reasoning guide are watched.
+- Gemini 4 Neon and Hydrogen are written from their own pages, which are now watched.
+- Cursor is now Grok Build. The `cursor` notes cover its Agents Window (the former Cursor app)
+  and its `grok` terminal tool, and `grok-build` is an alias; the key stays `cursor`.
+- xAI's and Cursor's docs moved to `docs.grok.com`, so `docs.x.ai` and `cursor.com` leave the host
+  list.
+- Newly watched pages, with notes rewritten from them: Grok's best-practices guide, Grok Bot's
+  messaging page, Grok Build's prompt-writing and plan-mode pages, and the Kling 4.0 guide. The
+  Kling notes now lead with Kling 4.0. Codex's best-practices page is read as markdown, without
+  the site menu.
+- The flagship pick is fixed for Mistral (Large 4).
+- Scoreboard build: a new flagship the Arena hasn't ranked yet (GPT-6.3 Astra today) is flagged
+  `FLAGSHIP-UNRANKED` instead of failing the daily build. A flagship that loses its row still fails.
+
+## 3.4.4
+
+Notes refresh: all 35 targets checked against the vendors' pages of 2026-11-26; 22 had changed.
+- New models in the notes: GPT-6.2 Astra and Sol, Gemini 4 Neon and Hydrogen. Retired: GPT-6
+  Astra and GPT-6.1 Sol.
+- OpenAI's latest-model guide was rewritten for GPT-6.2. The notes follow its new sections
+  (writing style, task completion, coding style, frontend design), say that reusable rules go
+  in a `developer` message at the start of `input`, and start both models at `medium` effort.
+- Gemini 4 Neon and Hydrogen default to `high` and add an `xhigh` thinking level; Hydrogen is
+  now Google's default general-purpose model, and the Argon notes point to Neon or Hydrogen.
+- Claude Fable 5.2 gains the advice to ask for a line of intent and brief updates when a person
+  is watching, and to drop token budgets shown to the model.
+- xAI: the penalty and `stop` parameters are rejected by Chat Completions and ignored by the
+  Responses API.
+- Mistral moved its prompting and reasoning pages; the sources point at the new addresses.
+- GLM-5.4 is described in Z.ai's general notes and its page is now watched. It has no model
+  block yet: it isn't on the Arena or the Model API, and a flagship without an Arena row fails
+  the scoreboard build. The freshness check keeps reporting it as a new model until then.
+- The Gemini and OpenAI effort lines are written in the form the notes reader parses, so the
+  starting level is read correctly for the new models.
+
 ## 3.4.3
 
 The daily scoreboard build is green again.

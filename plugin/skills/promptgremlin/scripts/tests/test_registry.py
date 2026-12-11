@@ -69,3 +69,20 @@ def test_validate_checks_offers_are_families():
     assert "cursor: offers claude-code, which is not a family" in errs
     reg["cursor"]["offers"] = ["anthropic", "openai"]
     assert not [e for e in registry.validate(reg) if "offers" in e]
+
+
+def test_validate_checks_a_tools_model_list_and_a_sources_cut_off():
+    """A tool that runs only some of its family's models lists them, default first; a source
+    may name the heading where the article ends."""
+    src = {"a": {"url": "https://x/a", "format": "html", "until": "Related articles"}}
+    reg = {"fam": {"kind": "family", "sources": {"a": {"url": "https://x/a.md", "format": "md"}}},
+           "tool": {"kind": "tool", "uses": ["fam"], "models": ["m-1", "m-2"], "sources": src}}
+    assert registry.validate(reg) == []
+    reg["tool"]["models"] = []
+    assert "tool: models must be a list of model ids" in registry.validate(reg)
+    reg["tool"]["models"] = "m-1"
+    assert "tool: models must be a list of model ids" in registry.validate(reg)
+    reg["tool"] = {"kind": "tool", "models": ["m-1"], "sources": src}
+    assert "tool: models needs uses (the family whose models it names)" in registry.validate(reg)
+    reg["tool"] = {"kind": "tool", "sources": {"a": {**src["a"], "until": ""}}}
+    assert "tool.a: until must be a heading title" in registry.validate(reg)

@@ -134,7 +134,7 @@ def _suggest_block(a, ctx, loaded, evidence, key, session):
     info = S.Info(a.type, pool, date, state, {"release": release, "state": lb.state}, key, a.offline)
     s = S.choose(cands, snap, ev, info, session=session, others=others)
     priority = _config().get("model_priority", "quality")
-    return S.render(s, a.surface, priority)
+    return S.render(s, a.surface, priority, S.default_model(key, ctx.reg))
 
 
 def main(argv=None):

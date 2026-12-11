@@ -125,55 +125,57 @@ def _suspect_parse(models, note_ids):
     return retired_count > len(note_ids) / 2
 
 
-def _collect(key, model, ctx, expand_all=False):
-    entry = ctx.reg[key]
-    notes_path = ctx.notes_dir / f"{key}.md"
-    if not notes_path.exists():
-        return Collected([], [f"NO NOTES {key}"], [], [], None, None)
-    notes = N.load(notes_path)
-    note_ids = N.model_ids(notes)
-    flags, changed, states = [], [], []
+def _lineup_flags(key, entry, note_ids, ctx):
+    """Fetch the lineup and judge it against the notes.
 
+    Returns (models, flagship, retired, flags, states). A suspect or incomplete lineup
+    retires nothing: its missing models failed to load, they didn't leave the lineup.
+    """
+    flags, states = [], []
     models, flagship, lf, empty, complete = _lineup_full(entry, ctx)
     if empty:
         flags.append(f"FETCH-FAIL {key} lineup (empty parse)")
     if lf is not None:
         if lf.text is not None:
             states.append(lf)
-        # Flag FETCH-FAIL if online and (no text or error occurred)
         if not ctx.offline and (lf.text is None or lf.error):
             flags.append(f"FETCH-FAIL {key} lineup")
 
     retired = []
     if models:
-        # Check for suspect parse
         if _suspect_parse(models, note_ids):
             matched = sum(1 for m in note_ids if m in models)
             flags.append(f"FETCH-FAIL {key} lineup (suspect parse: matched {matched} of {len(note_ids)} noted models)")
-            retired = []  # Don't retire on suspect parse
         else:
             new, retired = L.compare(models, note_ids)
             if not complete:
-                retired = []  # a failed spec's models are missing, not retired
+                retired = []
             flags += [f"NEW MODEL {m}" for m in new] + [f"RETIRED {m}" for m in retired]
+    return models, flagship, retired, flags, states
 
-    chosen = None
-    if note_ids or models:
-        if model:
-            q = L.norm_id(model)
-            chosen = L.match_model(q, list(dict.fromkeys(models + note_ids))) or q
-            if chosen not in models and chosen not in note_ids:
-                flags.append(f"UNKNOWN MODEL {chosen}")
-        else:
-            chosen = flagship or next((m for m in note_ids if m not in retired), None)
 
-    # url_pattern pages: just the chosen model for a briefing; every live noted model plus the
-    # flagship for a freshness check.
-    page_models = [chosen] if chosen else []
-    if expand_all:
-        page_models = list(dict.fromkeys(page_models + [m for m in note_ids if m not in retired]))
+def _choose_model(model, models, note_ids, flagship, retired, flags):
+    """The model the briefing is about: the one asked for, else the flagship, else the
+    first live noted model. Appends UNKNOWN MODEL to flags when the ask matches nothing."""
+    if not (note_ids or models):
+        return None
+    if model:
+        q = L.norm_id(model)
+        chosen = L.match_model(q, list(dict.fromkeys(models + note_ids))) or q
+        if chosen not in models and chosen not in note_ids:
+            flags.append(f"UNKNOWN MODEL {chosen}")
+        return chosen
+    return flagship or next((m for m in note_ids if m not in retired), None)
+
+
+def _source_drift(entry, page_models, ctx):
+    """Fetch every source page and compare it with the stored fingerprints.
+
+    Returns (flags, changed, states, live_ok, all_none): live_ok is True when a required
+    source was verified within 24h; all_none when the target has no fetchable source.
+    """
+    flags, changed, states = [], [], []
     stored_fps = entry.get("fingerprints", {})
-
     live_ok, all_none = False, True
     for name, src in entry.get("sources", {}).items():
         if src.get("format") != "none":
@@ -198,21 +200,57 @@ def _collect(key, model, ctx, expand_all=False):
                 flags.append(f"DRIFT unfingerprinted {fp_key}")
                 continue
             fp = stored_fps.get(fp_key, {})
-            for kind, detail, body in S.drift(fp_key, f.text, src.get("watch", ["##"]), fp):
+            page = S.before(f.text, src.get("until"))
+            for kind, detail, body in S.drift(fp_key, page, src.get("watch", ["##"]), fp):
                 if kind == "changed":
                     flags.append(f"DRIFT {detail}")
                     changed.append((detail, body))
                 else:
                     flags.append(f"DRIFT {kind} {detail}")
+    return flags, changed, states, live_ok, all_none
 
-    if all_none or (N.is_stale(notes, ctx.today) and not live_ok):
-        flags.append(f"STALE {key} (last verified {notes.meta.get('last_verified', 'never')})")
 
+def _note_parts(key, notes, chosen, retired):
+    """The notes blocks a briefing prints: All models, the chosen model, Effort."""
     parts = [f"## {key}: All models\n\n{notes.blocks.get('All models', '(no notes)')}"]
     if chosen and chosen in notes.blocks and chosen not in retired:
         parts.append(f"## {chosen}\n\n{notes.blocks[chosen]}")
     if "Effort" in notes.blocks:
         parts.append(f"## {key}: Effort\n\n{notes.blocks['Effort']}")
+    return parts
+
+
+def _collect(key, model, ctx, expand_all=False):
+    entry = ctx.reg[key]
+    notes_path = ctx.notes_dir / f"{key}.md"
+    if not notes_path.exists():
+        return Collected([], [f"NO NOTES {key}"], [], [], None, None)
+    notes = N.load(notes_path)
+    note_ids = N.model_ids(notes)
+
+    models, flagship, retired, flags, states = _lineup_flags(key, entry, note_ids, ctx)
+    chosen = _choose_model(model, models, note_ids, flagship, retired, flags)
+
+    # url_pattern pages: just the chosen model for a briefing; every live noted model plus the
+    # flagship for a freshness check.
+    page_models = [chosen] if chosen else []
+    if expand_all:
+        page_models = list(dict.fromkeys(page_models + [m for m in note_ids if m not in retired]))
+    src_flags, changed, src_states, live_ok, all_none = _source_drift(entry, page_models, ctx)
+    flags += src_flags
+    states += src_states
+
+    if all_none or (N.is_stale(notes, ctx.today) and not live_ok):
+        flags.append(f"STALE {key} (last verified {notes.meta.get('last_verified', 'never')})")
+
+    parts = _note_parts(key, notes, chosen, retired)
+    offered = entry.get("models") or []
+    if offered:
+        # The tool runs only these models of the families it uses; the first is its default.
+        hit = L.match_model(model, offered) if model else offered[0]
+        if hit is None:
+            flags.append(f"NOT OFFERED {L.norm_id(model)} ({key} runs {', '.join(offered)})")
+        model = hit or offered[0]
     for used in entry.get("uses", []):
         sub = _collect(used, model, ctx, expand_all)
         parts += sub.parts
@@ -340,58 +378,27 @@ def lineup_report(ctx):
     return "\n".join(lines)
 
 
-def refresh(key, ctx, commit=False):
-    ctx = ctx._replace(force=True)  # notes and fingerprints must come from the live page, never a cached copy
-    entry = ctx.reg[key]
-    path = ctx.notes_dir / f"{key}.md"
-    notes = N.load(path) if path.exists() else None
-    note_ids = N.model_ids(notes) if notes else []
-    models, flagship, lf, empty, complete = _lineup_full(entry, ctx)
+def _refuse_commit(reason):
+    raise SystemExit(f"promptgremlin: --commit needs every source live; {reason}")
 
-    # Check lineup validity for commit
-    if commit and lf and lf.error:
-        raise SystemExit(f"promptgremlin: --commit needs every source live; not live: {key} lineup")
-    if commit and ctx.offline:
-        raise SystemExit(f"promptgremlin: --commit needs every source live; not live: {key} (offline)")
 
-    if commit and empty:
-        raise SystemExit(f"promptgremlin: --commit needs every source live; empty lineup parse: {key}")
+def _refresh_sources(entry, keep, ctx, commit):
+    """Dump every watched section of every source page and fingerprint it.
 
-    # Check for suspect parse before retiring
-    suspect = _suspect_parse(models, note_ids)
-    if commit and suspect:
-        matched = sum(1 for m in note_ids if m in models)
-        raise SystemExit(f"promptgremlin: --commit needs every source live; suspect parse: matched {matched} of {len(note_ids)} noted models")
-
-    if suspect:
-        retired = []
-        keep = [m for m in note_ids] if notes else models
-        out = [f"# refresh {key}", f"lineup: {', '.join(models) or '(none)'}",
-               f"flagship: {flagship or '-'}", f"retired: -"]
-        matched = sum(1 for m in note_ids if m in models)
-        out.append(f"FETCH-FAIL {key} lineup (suspect parse: matched {matched} of {len(note_ids)} noted models)")
-    else:
-        retired = [m for m in note_ids if models and complete and m not in models]
-        keep = [m for m in note_ids if m not in retired] if notes else models
-        out = [f"# refresh {key}", f"lineup: {', '.join(models) or '(none)'}",
-               f"flagship: {flagship or '-'}", f"retired: {', '.join(retired) or '-'}"]
-    if empty:
-        out.append(f"FETCH-FAIL {key} lineup (empty parse)")
-    fps = {}
-    not_live_sources = []
-    missing_watched = []
+    Returns (out lines, fingerprints, sources that weren't live, missing watched headings).
+    """
+    out, fps, not_live, missing_watched = [], {}, [], []
     for name, src in entry.get("sources", {}).items():
         for fp_key, url in _source_urls(name, src, keep):
             f = _get(url, src["format"], ctx)
             if f.text is None:
                 out.append(f"## {fp_key}: UNAVAILABLE ({f.error or 'offline, no cache'})")
                 if commit and not src.get("optional"):
-                    not_live_sources.append(fp_key)
+                    not_live.append(fp_key)
                 continue
-            # Check if source is live for commit
             if commit and (f.error or f.state != "live") and not src.get("optional"):
-                not_live_sources.append(fp_key)
-            found, missing, heads = S.watched(f.text, src.get("watch", ["##"]))
+                not_live.append(fp_key)
+            found, missing, heads = S.watched(S.before(f.text, src.get("until")), src.get("watch", ["##"]))
             out.append(f"## {fp_key} ({url}, {len(f.text)} chars, {f.state} {f.date})")
             out.append("headings: " + (" | ".join(S.label(h) for h in heads) or "(none)"))
             if missing:
@@ -400,26 +407,69 @@ def refresh(key, ctx, commit=False):
             out += [_wrap_vendor_text(f"{fp_key}#{S.label(t)}", S.clean(b)) for t, b in found.items()]
             fps[fp_key] = {"sections": {t: S.fingerprint(b) for t, b in found.items()},
                            "headings": heads}
+    return out, fps, not_live, missing_watched
+
+
+def _commit_refresh(key, entry, notes, path, fps, retired, ctx):
+    """Store the new fingerprints, archive retired models' notes, stamp last_verified."""
+    merged = {**entry.get("fingerprints", {}), **fps}
+    entry["fingerprints"] = {k: v for k, v in merged.items()
+                             if not any(k.endswith(":" + m) for m in retired)}
+    R.save(ctx.reg, ctx.reg_path)
+    notes, removed = N.remove_blocks(notes, retired)
+    if removed:
+        arch = ctx.notes_dir / "_archive" / f"{key}.md"
+        arch.parent.mkdir(exist_ok=True)
+        with arch.open("a", encoding="utf-8") as fh:
+            for t, b in removed.items():
+                fh.write(f"## {t} (retired {ctx.today.isoformat()})\n{b}\n\n")
+    N.save(N.set_last_verified(notes, ctx.today.isoformat()), path)
+    return f"COMMITTED {len(fps)} fingerprint set(s); last_verified={ctx.today.isoformat()}"
+
+
+def refresh(key, ctx, commit=False):
+    ctx = ctx._replace(force=True)  # notes and fingerprints must come from the live page, never a cached copy
+    entry = ctx.reg[key]
+    path = ctx.notes_dir / f"{key}.md"
+    notes = N.load(path) if path.exists() else None
+    note_ids = N.model_ids(notes) if notes else []
+    models, flagship, lf, empty, complete = _lineup_full(entry, ctx)
+    suspect = _suspect_parse(models, note_ids)
+    matched = sum(1 for m in note_ids if m in models)
+
+    if commit:
+        if lf and lf.error:
+            _refuse_commit(f"not live: {key} lineup")
+        if ctx.offline:
+            _refuse_commit(f"not live: {key} (offline)")
+        if empty:
+            _refuse_commit(f"empty lineup parse: {key}")
+        if suspect:
+            _refuse_commit(f"suspect parse: matched {matched} of {len(note_ids)} noted models")
+
+    # A suspect parse retires nothing and keeps every noted model.
+    if suspect:
+        retired = []
+    else:
+        retired = [m for m in note_ids if models and complete and m not in models]
+    keep = [m for m in note_ids if m not in retired] if notes else models
+    out = [f"# refresh {key}", f"lineup: {', '.join(models) or '(none)'}",
+           f"flagship: {flagship or '-'}", f"retired: {', '.join(retired) or '-'}"]
+    if suspect:
+        out.append(f"FETCH-FAIL {key} lineup (suspect parse: matched {matched} of {len(note_ids)} noted models)")
+    if empty:
+        out.append(f"FETCH-FAIL {key} lineup (empty parse)")
+
+    src_out, fps, not_live, missing_watched = _refresh_sources(entry, keep, ctx, commit)
+    out += src_out
 
     if commit:
         if notes is None:
             raise SystemExit(f"promptgremlin: write targets/{key}.md before --commit")
-        if not_live_sources:
-            raise SystemExit(f"promptgremlin: --commit needs every source live; not live: {', '.join(not_live_sources)}")
+        if not_live:
+            _refuse_commit(f"not live: {', '.join(not_live)}")
         if missing_watched:
             raise SystemExit(f"promptgremlin: --commit refused; watched headings missing: {', '.join(missing_watched)}; "
                              "update the watch list in sources.json (and the notes) first")
-        merged = {**entry.get("fingerprints", {}), **fps}
-        entry["fingerprints"] = {k: v for k, v in merged.items()
-                                 if not any(k.endswith(":" + m) for m in retired)}
-        R.save(ctx.reg, ctx.reg_path)
-        notes, removed = N.remove_blocks(notes, retired)
-        if removed:
-            arch = ctx.notes_dir / "_archive" / f"{key}.md"
-            arch.parent.mkdir(exist_ok=True)
-            with arch.open("a", encoding="utf-8") as fh:
-                for t, b in removed.items():
-                    fh.write(f"## {t} (retired {ctx.today.isoformat()})\n{b}\n\n")
-        N.save(N.set_last_verified(notes, ctx.today.isoformat()), path)
-        out.append(f"COMMITTED {len(fps)} fingerprint set(s); last_verified={ctx.today.isoformat()}")
+        out.append(_commit_refresh(key, entry, notes, path, fps, retired, ctx))
     return "\n\n".join(out)

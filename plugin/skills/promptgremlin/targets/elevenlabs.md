@@ -1,7 +1,7 @@
 ---
 family: elevenlabs
 kind: tool
-last_verified: 2026-10-01
+last_verified: 2026-12-11
 sources: [tts, music]
 ---
 ## All models

@@ -751,3 +751,39 @@ def test_snapshot_dates_print_only_when_they_are_dates():
     assert got.state == "bundled" and got.date is None
     text = S.render(_suggest(snap=S.add_livebench(got.snapshot, LIVEBENCH)), "api", "quality")
     assert "Ignore" not in text
+
+
+def _two_model_tool():
+    """claude-code limited to two of its family's models, the cheaper one its default."""
+    reg = copy.deepcopy(REG)
+    reg["claude-code"]["models"] = ["claude-sonnet-5-5", "claude-opus-5-5"]
+    return reg
+
+
+def test_a_tool_with_a_model_list_offers_only_those_models():
+    reg = _two_model_tool()
+    cc = S.candidates("claude-code", reg, NOTES, "target", "build")
+    assert [(c.tool, c.model) for c in cc] == [("claude-code", "claude-opus-5-5"),
+                                              ("claude-code", "claude-sonnet-5-5")]
+    assert S.default_model("claude-code", reg) == "claude-sonnet-5-5"
+    assert S.default_model("claude-code", REG) is None and S.default_model(None, REG) is None
+    # The shipped Duet entry: two models of the family it uses, Opus the default.
+    assert S.default_model("claude-duet", REG) == "claude-opus-5-5"
+    assert REG["claude-duet"]["uses"] == ["anthropic"] and "claude-duet" not in S.AGENT_TOOLS
+
+
+def test_a_tools_default_model_is_the_recommended_line_and_gets_its_own_line():
+    s = _suggest()
+    assert (s.best.model, s.value.model) == ("claude-opus-5-5", "claude-sonnet-5-5")
+    text = S.render(s, "plan", "quality", default="claude-sonnet-5-5")
+    assert "Best quality: claude-code, claude-opus-5-5" in text
+    assert "Best value (Recommended): claude-code, claude-sonnet-5-5" in text
+    line = ("Tool default: claude-code runs claude-sonnet-5-5 unless you switch it in its settings; "
+            "not every plan can switch.")
+    assert line in text.splitlines() and len(text) < S.BUDGET
+    # The default wins over model_priority, and a default that is the best pick keeps its tag.
+    assert "Best value (Recommended)" in S.render(s, "api", "balanced", default="claude-sonnet-5-5")
+    text = S.render(s, "api", "balanced", default="claude-opus-5-5")
+    assert "Best quality (Recommended): claude-code, claude-opus-5-5" in text
+    assert "Best value: claude-code, claude-sonnet-5-5" in text
+    assert "Tool default:" not in S.render(s, "api", "quality")

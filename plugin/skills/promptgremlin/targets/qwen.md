@@ -1,7 +1,7 @@
 ---
 family: qwen
 kind: family
-last_verified: 2026-11-11
+last_verified: 2026-12-11
 sources: [prompt-guide, open-weights-card]
 ---
 ## All models

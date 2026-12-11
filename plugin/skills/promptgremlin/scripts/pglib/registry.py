@@ -56,6 +56,12 @@ def validate(reg):
                 errs.append(f"{key}: offers unknown family {f}")
             elif reg[f].get("kind") != "family":
                 errs.append(f"{key}: offers {f}, which is not a family")
+        offered = e.get("models")
+        if offered is not None:
+            if not (isinstance(offered, list) and offered and all(isinstance(m, str) for m in offered)):
+                errs.append(f"{key}: models must be a list of model ids")
+            if not e.get("uses"):
+                errs.append(f"{key}: models needs uses (the family whose models it names)")
         lus = e.get("lineup") or []
         if isinstance(lus, dict):
             lus = [lus]
@@ -76,4 +82,6 @@ def validate(reg):
                 errs.append(f"{key}.{name}: bad format {fmt}")
             if fmt != "none" and "url" not in s and "url_pattern" not in s:
                 errs.append(f"{key}.{name}: needs url or url_pattern")
+            if "until" in s and not (isinstance(s["until"], str) and s["until"].strip()):
+                errs.append(f"{key}.{name}: until must be a heading title")
     return errs

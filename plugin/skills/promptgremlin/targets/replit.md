@@ -1,7 +1,7 @@
 ---
 family: replit
 kind: tool
-last_verified: 2026-11-11
+last_verified: 2026-12-11
 sources: [prompting]
 ---
 ## All models
@@ -12,6 +12,6 @@ sources: [prompting]
 - State the stack and the visible result explicitly (for example a full-stack app with auth and a database, and what the first screen shows), and what is out of scope this round. (hand-written: stack and out-of-scope lines; the source covers incremental scoping)
 - Mention specific files, not the whole project, and attach mockups, screenshots, or sample data when appearance matters. Do not attach everything. (prompting#Provide relevant files, #Show examples)
 - For a bug, include the exact error text, the relevant snippet, the file, what the user was trying to do, and what they already tried. (prompting#Debugging effectively)
-- For an open choice (payments, library), the prompt should ask Agent to compare options and tradeoffs first rather than build one; the user turns on Plan mode for this. (prompting#Ask for guidance)
+- For an open choice (payments, library), the prompt should ask Replit to compare options and trade-offs first and request planning only, not a build. Plain language does this; `/plan` is an optional shortcut. (prompting#Ask for guidance)
 - Start a new chat when the topic changes. Checkpoints save progress after each working step so the user can roll back; that is a Replit control, not prompt text. (prompting#Provide relevant files [new chat]; prompting#Build incrementally [Checkpoints])
 - When a result is off, the next prompt adds detail, an example, or a simpler restatement, not a repeat. (prompting#Iterate on your prompts)

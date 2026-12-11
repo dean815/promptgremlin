@@ -1,6 +1,6 @@
 ---
 name: promptgremlin
-description: Turns a thin request for real work (coding, building a product, research, data analysis, product docs, image or video generation, drafts in a plain, natural voice) into a targeted, paste-ready prompt for 33 supported AI models and tools. Works out what kind of task it is, asks the few questions that change the result (each with a suggested answer), then writes to the vendor's current official guidance. Also ports a prompt between tools and diagnoses why a prompt underperforms. Use when someone wants a prompt written, sharpened, split up, adapted for another model, or debugged.
+description: Turns a thin request for real work (coding, building a product, research, data analysis, product docs, image or video generation, drafts in a plain, natural voice) into a targeted, paste-ready prompt for 34 supported AI models and tools. Works out what kind of task it is, asks the few questions that change the result (each with a suggested answer), then writes to the vendor's current official guidance. Also ports a prompt between tools and diagnoses why a prompt underperforms. Use when someone wants a prompt written, sharpened, split up, adapted for another model, or debugged.
 ---
 
 # promptgremlin
@@ -89,7 +89,7 @@ python3 '<skill dir>/scripts/guidance.py' --suggest --type '<type>' [--target '<
   pool is `all` (every vendor), and the option the person picks sets Target.
 - `--session-model`: the model this conversation runs on, as you know it.
 - `--surface plan` when the person will run it on a subscription plan: the
-  target is a chat app (claude.ai, ChatGPT, the Gemini app), or the request,
+  target is a chat app (claude.ai, Claude Duet, ChatGPT, the Gemini app), or the request,
   config or an answer says they use Claude Code, Codex or another tool on a
   plan (Pro, Max, Plus, Team). Cost then reads as plan usage. Otherwise leave
   it out (pay per token). If the surface is settled later (deep mode asks
@@ -111,6 +111,12 @@ model this conversation runs on falls clearly below the pick, or Also
 consider is clearly better. Don't judge it yourself from the option lines.
 With `impact low`, the Recommended option goes on the veto list as an added
 default, so quick mode keeps its four questions.
+
+A `Tool default:` line means the tool runs that model unless the person changes
+it in the tool's settings, and their plan may not let them (claude-duet: Opus
+5.5; Fable 5.2 only where the plan can switch). The script puts (Recommended)
+on that model. Offer the other model as a switch "if your plan allows it",
+never as the default.
 
 For agent tools (claude-code, codex, gemini-cli, cursor, copilot, lovable,
 replit, manus), where it runs (CLI, desktop app, IDE, cloud) is an added

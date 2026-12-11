@@ -1,7 +1,7 @@
 ---
 family: n8n
 kind: tool
-last_verified: 2026-11-11
+last_verified: 2026-12-11
 sources: [tools-agent]
 ---
 ## All models
@@ -10,6 +10,6 @@ sources: [tools-agent]
 - System Message is for steering decisions: when to use which connected tool, what to do if none fits, when to stop. Do not paste tool descriptions; name what each tool is for in a line each. (tools-agent#System Message; hand-written: do not duplicate tool descriptions)
 - Dynamic data enters the user prompt with expressions that pull from earlier nodes, not by pasting sample values. Name the field the expression reads. (tools-agent#Prompt; hand-written: field naming)
 - Output shape is a node setting, not prompt prose. Require Specific Output Format connects an output parser (auto-fixing, item list, or structured), and the prompt then only needs to describe the fields' meaning. (tools-agent#Require Specific Output Format)
-- Tool parameters filled by the model use `$fromAI()` in the tool node; the prompt should say what values the model can reasonably infer, not duplicate the schema. (tools-agent#Dynamic parameters for tools with `$fromAI()`)
+- Tool parameters filled by the model use `$fromAI()` in the tool node; the prompt should say what values the model can reasonably infer, not duplicate the schema. (tools-agent#Dynamic parameters for tools with fromAI())
 - For sending, modifying, or deleting actions, suggest the Human review step on that tool instead of a "ask before acting" line. (tools-agent#Human review for tool calls)
 - Max Iterations (default 10) caps agent runs; if the task needs more steps, tell the user to raise it rather than adding "keep trying". (tools-agent#Max Iterations)

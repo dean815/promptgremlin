@@ -4,3 +4,6 @@ evals/workspace/
 .DS_Store
 review/out/
 .venv-sb/
+.remember/
+.pytest_cache/
+.claude/settings.local.json

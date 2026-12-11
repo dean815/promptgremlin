@@ -1,4 +1,9 @@
 {
+  "gpt-6-2-astra": {"family": "openai"},
+  "gpt-6-2-sol": {"family": "openai"},
+  "gemini-4-neon": {"family": "gemini"},
+  "gemini-4-hydrogen": {"family": "gemini"},
+  "glm-5-4": {"family": "zhipu"},
   "claude-fable-5-1": {
     "family": "anthropic",
     "names": {
@@ -222,5 +227,8 @@
   "kimi-k3-1-pro": {"family": "kimi"},
   "gpt-image-2-6-flare": {"family": "openai"},
   "gpt-image-2-6-sunburst": {"family": "openai"},
-  "gemini-omni-1-2-flash": {"family": "gemini"}
+  "gemini-omni-1-2-flash": {"family": "gemini"},
+  "gpt-6-3-astra": {"family": "openai"},
+  "muse-ember-1-1": {"family": "meta"},
+  "gemini-nano-banana-3": {"family": "gemini"}
 }

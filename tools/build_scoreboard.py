@@ -492,14 +492,31 @@ def validate(snapshot, notes_flagships, previous=None):
                       ("livebench.release", src.get("livebench", {}).get("release"))):
         if not val:
             errs.append(f"no {path}")
+    unranked = {f.split()[-1] for f in unranked_flagships(snapshot, notes_flagships, previous)}
     for fam, mid in notes_flagships.items():
-        if not any(k.startswith("lmarena:") for k in models.get(mid, {}).get("metrics", {})):
+        if not _on_arena(models.get(mid)) and mid not in unranked:
             errs.append(f"{fam} flagship {mid} has no Arena row")
     for name, s in (previous or {}).get("sources", {}).items():
         was, now = s.get("licence"), src.get(name, {}).get("licence")
         if was and was != now:
             errs.append(f"{name} licence changed: {was} -> {now}")
     return errs
+
+
+def _on_arena(model):
+    return any(k.startswith("lmarena:") for k in (model or {}).get("metrics", {}))
+
+
+def unranked_flagships(snapshot, notes_flagships, previous=None):
+    """FLAGSHIP-UNRANKED flags: a flagship with no Arena row now that had none in the last
+    published snapshot either. A vendor's new flagship reaches the notes before the Arena ranks
+    it, and that must not stop the daily build. A flagship that had a row and lost it is still an
+    error (validate): its name mapping broke, or the Arena dropped the model the notes name."""
+    if previous is None:
+        return []
+    was = previous.get("models", {})
+    return [f"FLAGSHIP-UNRANKED {fam} {mid}" for fam, mid in notes_flagships.items()
+            if not _on_arena(snapshot.get("models", {}).get(mid)) and not _on_arena(was.get(mid))]
 
 
 def family_note_ids():
@@ -669,9 +686,11 @@ def main(argv=None):
         inputs = {name: (lambda v=v: v) for name, v in got.items()}
 
     snap = build(inputs, aliases, schedule, today, previous)
+    flagships = notes_flagships()
+    snap["flags"] += [f for f in unranked_flagships(snap, flagships, previous) if f not in snap["flags"]]
     text = dumps(snap)
     Path(a.out).write_text(text, encoding="utf-8")
-    errs = validate(snap, notes_flagships(), previous)
+    errs = validate(snap, flagships, previous)
     print(f"wrote {a.out} ({len(text.encode()) // 1024} KB, {len(snap['models'])} models)")
     for f in snap["flags"]:
         print(f"flag: {f}")

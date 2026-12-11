@@ -3,7 +3,7 @@
 ![promptgremlin: a gremlin turning crumpled notes into structured prompts](https://github.com/dean815/promptgremlin/releases/download/v3.2.2/promptgremlin-banner.webp)
 
 Turns a thin request for real work into a targeted, paste-ready prompt for any
-of 33 supported AI models and tools. It works out what kind of task you're asking for,
+of 34 supported AI models and tools. It works out what kind of task you're asking for,
 asks the few questions that would change the result (each with a suggested
 answer), and writes the prompt to that vendor's current official guidance.
 Unless you turn network use off, every run checks the vendor's model list and
@@ -79,7 +79,9 @@ When your request names no model or effort, promptgremlin suggests one for the
 task from public leaderboard data, always beside the best-value option (unless
 they are the same model). With no target named it compares every vendor; with a
 target it compares that target's current models and adds an "Also consider"
-line when another vendor is clearly better or cheaper. It also says how your
+line when another vendor is clearly better or cheaper. A tool with a default
+model you may not be able to change (Claude Duet runs Opus 5.5 unless your plan
+lets you switch) recommends that default and says so on a "Tool default" line. It also says how your
 current session's model compares. To run it yourself, from this plugin folder:
 
     python3 skills/promptgremlin/scripts/guidance.py --suggest --type build [--target codex]
@@ -115,7 +117,7 @@ its build date) when no fetched copy is available.
 
 ## Supported targets
 
-33 targets. Use the key or any alias.
+34 targets. Use the key or any alias.
 
 Model families:
 
@@ -135,7 +137,8 @@ Tools and products (a tool that sits on a model family also loads that family's 
 - `claude-code`: `cc` (also loads `anthropic` notes)
 - `codex`: `codex-cli`, `openai-codex` (also loads `openai` notes)
 - `gemini-cli`: `gemini-code` (also loads `gemini` notes)
-- `cursor`: `cursor-agent`, `windsurf`
+- `cursor`: `cursor-agent`, `grok-build`, `windsurf` (Cursor is now the Agents Window of Grok Build;
+  the notes cover it and the `grok` terminal tool)
 - `copilot`: `github-copilot`
 - `lovable`: `lovable-dev`
 - `replit`: `replit-agent`
@@ -155,6 +158,8 @@ Tools and products (a tool that sits on a model family also loads that family's 
 - `notion-ai`: `notion`, `notion-agents`
 - `jev`: `typesafe`
 - `grok-bot`: `grokbot`, `grok-bots` (also loads `xai` notes)
+- `claude-duet`: `duet` (also loads `anthropic` notes, for Opus 5.5 unless you name Fable 5.2,
+  the two models Duet runs)
 
 ## Install
 
@@ -177,7 +182,7 @@ Full details: [PRIVACY.md](https://github.com/dean815/promptgremlin/blob/main/PR
 
 - **What is sent.** Plain HTTPS GET requests that carry only the page address
   and the user agent
-  `promptgremlin/3.4 (+https://github.com/dean815/promptgremlin)`. It does not
+  `promptgremlin/3.5 (+https://github.com/dean815/promptgremlin)`. It does not
   pretend to be a browser. Nothing you write, and no task type, target or
   account detail, is sent anywhere.
 - **Which hosts.** Only these, and only the ones the run needs:
@@ -187,15 +192,17 @@ Full details: [PRIVACY.md](https://github.com/dean815/promptgremlin/blob/main/PR
     That is vendor documentation and model-list pages, plus two non-vendor
     sites: Wikipedia (`en.wikipedia.org`, for drafts) and Hugging Face
     (`huggingface.co`, for Qwen's model card). The full set of hosts:
-    `aistudio.google.com`, `api-docs.deepseek.com`, `code.claude.com`, `cursor.com`,
+    `academy.claude.com`, `aistudio.google.com`, `api-docs.deepseek.com`,
+    `claude.com`, `code.claude.com`,
     `dev.meta.ai`, `developers.gamma.app`, `developers.openai.com`,
-    `docs.github.com`, `docs.lovable.dev`, `docs.midjourney.com`,
+    `docs.github.com`, `docs.grok.com`, `docs.lovable.dev`, `docs.midjourney.com`,
     `docs.mistral.ai`, `docs.n8n.io`, `docs.perplexity.ai`, `docs.replit.com`,
-    `docs.typesafe.ai`, `docs.x.ai`, `docs.z.ai`, `elevenlabs.io`,
+    `docs.typesafe.ai`, `docs.z.ai`, `elevenlabs.io`,
     `en.wikipedia.org`, `geminicli.com`, `help.gamma.app`, `help.runwayml.com`,
     `higgsfield.ai`, `huggingface.co`, `kling.ai`, `learn.chatgpt.com`,
     `manus.im`, `platform.claude.com`, `platform.kimi.ai`,
-    `support.google.com`, `www.alibabacloud.com`, `www.anthropic.com`,
+    `support.claude.com`, `support.google.com`, `www.alibabacloud.com`,
+    `www.anthropic.com`,
     `www.notion.com`. The Midjourney and
     Runway notes come from those vendors' public help-center JSON API.
   - For model suggestions only: `raw.githubusercontent.com`, for this repo's

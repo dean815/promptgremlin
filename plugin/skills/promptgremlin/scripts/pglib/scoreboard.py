@@ -556,10 +556,16 @@ def _families(key, reg):
     return fams or [key]
 
 
+def default_model(target, reg):
+    """The model a tool runs unless the person switches it: the first of its `models`, or None
+    for a target that names none."""
+    return (reg.get(target, {}).get("models") or [None])[0] if target else None
+
+
 def candidates(target, reg, notes_dir, pool, type_=None):
     """(tool, model) pairs from the notes' model ids. Pool all is every family, for agent-tool
     types every agent tool paired with its families' models, and for media types every media
-    tool with its own models."""
+    tool with its own models. A tool that lists `models` runs only those of its families'."""
     if pool == "target":
         keys = [target]
     elif type_ in MEDIA_TOOLS:
@@ -571,9 +577,12 @@ def candidates(target, reg, notes_dir, pool, type_=None):
     out = []
     for key in keys:
         tool = None if reg[key].get("kind") == "family" else key
+        offered = reg[key].get("models")
         for fam in _families(key, reg):
             path = Path(notes_dir) / f"{fam}.md"
             for mid in (N.model_ids(N.load(path)) if path.exists() else []):
+                if offered and mid not in offered:
+                    continue
                 if Candidate(tool, mid) not in out:
                     out.append(Candidate(tool, mid))
     return out
@@ -868,7 +877,7 @@ def _data_line(s, surface):
             f"Leaderboards average many tasks; yours may differ.{tail}")
 
 
-def _render(s, surface, priority, flags, nodata, more_flags, more_nodata):
+def _render(s, surface, priority, flags, nodata, more_flags, more_nodata, default=None):
     i, key = s.info, None
     lines = [f"Suggest: {i.type} | pool {i.pool} | snapshot {i.date or 'undated'} ({i.state}{', offline' if i.offline else ''})"
              + (f" | impact {s.impact}" if s.impact else "")]
@@ -877,9 +886,15 @@ def _render(s, surface, priority, flags, nodata, more_flags, more_nodata):
     else:
         key = s.best.used[0][0] if s.best.used else None
         rec_value = priority == "balanced" and s.value is not None
+        rec_best = not rec_value
+        if default:
+            # A tool with a default model: that model is the recommendation, since switching is
+            # a setting the person's plan may not offer. The other line stays as their option.
+            rec_best = s.best.model == default
+            rec_value = s.value is not None and s.value.model == default
         rec = lambda on: " (Recommended)" if on else ""
         thin = " Thin evidence." if s.best.coverage < THIN else ""
-        lines.append(f"Best quality{rec(not rec_value)}: {_who(s.best)}. {_evidence(s.best, s.sources)}.{thin}")
+        lines.append(f"Best quality{rec(rec_best)}: {_who(s.best)}. {_evidence(s.best, s.sources)}.{thin}")
         if s.value is None and s.no_costs:
             lines.append(f"Best value: no cost data to compare with {s.best.name}.")
         elif s.value is None:
@@ -900,6 +915,9 @@ def _render(s, surface, priority, flags, nodata, more_flags, more_nodata):
             lines.append(f"Session: {p.model}{tag}: no data for this task.")
         else:
             lines.append(f"Session: {_who(p, tag)}. {_compare(p, s.best, key, surface)}")
+    if default:
+        lines.append(f"Tool default: {i.target} runs {default} unless you switch it in its settings; "
+                     "not every plan can switch.")
     if i.pool == "target":
         lines.append(f"Also consider: {_who(s.also)}. {_compare(s.also, s.best, key, surface)}"
                      if s.also else "Also consider: none.")
@@ -910,12 +928,13 @@ def _render(s, surface, priority, flags, nodata, more_flags, more_nodata):
     return "\n".join(lines)
 
 
-def render(s, surface="api", priority="quality"):
-    """The --suggest block, under BUDGET characters: long flag and no-data lists are cut first."""
+def render(s, surface="api", priority="quality", default=None):
+    """The --suggest block, under BUDGET characters: long flag and no-data lists are cut first.
+    `default` is the named tool's default model (default_model), when it has one."""
     flags, nodata = list(s.flags), list(s.nodata)
     while True:
         text = _render(s, surface, priority, flags, nodata,
-                       len(s.flags) - len(flags), len(s.nodata) - len(nodata))
+                       len(s.flags) - len(flags), len(s.nodata) - len(nodata), default)
         if len(text) < BUDGET or not (flags or nodata):
             return text
         (nodata if len(nodata) >= len(flags) else flags).pop()

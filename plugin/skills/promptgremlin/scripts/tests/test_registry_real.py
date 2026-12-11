@@ -6,7 +6,7 @@ SKILL = Path(__file__).resolve().parents[2]
 KEYS = ("anthropic openai gemini xai zhipu qwen deepseek mistral meta kimi claude-code codex "
         "gemini-cli cursor copilot lovable replit perplexity manus nano-banana gpt-image midjourney "
         "google-video sora runway kling higgsfield elevenlabs n8n gamma notion-ai jev grok-bot "
-        "guide-research guide-draft").split()
+        "claude-duet guide-research guide-draft").split()
 
 
 def test_real_registry_is_valid_and_complete():
@@ -113,9 +113,23 @@ def test_multi_family_tools_offer_families():
 def test_each_suggested_family_watches_its_pricing_page():
     reg = registry.load(SKILL / "sources.json")
     hosts = {"anthropic": "platform.claude.com", "openai": "developers.openai.com",
-             "gemini": "aistudio.google.com", "xai": "docs.x.ai"}
+             "gemini": "aistudio.google.com", "xai": "docs.grok.com"}
     for fam, host in hosts.items():
         src = reg[fam]["sources"].get("pricing")
         assert src, fam
         assert host in src["url"] and src["format"] in ("md", "md.txt"), fam
         assert src.get("watch") == ["##"], fam
+
+
+def test_a_tools_listed_models_are_models_its_family_notes_cover():
+    """claude-duet runs Opus by default and Fable where the plan allows. When a notes refresh
+    retires one of them, this fails until the tool's list names the current model."""
+    from pglib import notes
+    reg = registry.load(SKILL / "sources.json")
+    listed = {k: e["models"] for k, e in reg.items() if e.get("models")}
+    assert listed == {"claude-duet": ["claude-opus-5-5", "claude-fable-5-2"]}
+    for key, models in listed.items():
+        known = [m for u in reg[key]["uses"] for m in notes.model_ids(notes.load(SKILL / "targets" / f"{u}.md"))]
+        assert set(models) <= set(known), (key, models, known)
+        # The tool's own notes carry no per-model blocks: those come from the family it uses.
+        assert notes.model_ids(notes.load(SKILL / "targets" / f"{key}.md")) == []
