@@ -145,3 +145,24 @@ def test_a_stray_fence_is_healed_by_the_next_fence_with_an_info_string():
 def test_a_longer_fence_holds_shorter_fences_inside_it():
     text = "## A\n````md\n```python\n## not a heading\n```\n````\n## B\n"
     assert [t for _, t, _ in s.sections(text)] == ["A", "B"]
+
+
+def test_headings_drop_private_use_icon_glyphs():
+    """Claude Academy hangs an icon-font glyph (U+E099) on every heading as its anchor link."""
+    doc = "## 3. Hand it bigger jobs\nbody\n"
+    assert [t for _, t, _ in s.sections(doc)] == ["3. Hand it bigger jobs"]
+    found, missing, heads = s.watched(doc, ["3. Hand it bigger jobs"])
+    assert list(found) == ["3. Hand it bigger jobs"] and missing == []
+    assert heads == ["3. Hand it bigger jobs"]
+
+
+def test_before_cuts_the_page_at_a_named_heading():
+    """An article page ends in a "related articles" block whose headings change weekly."""
+    doc = ("# Article\n\n## Keep\nkept\n\n```\n## Related articles\n```\n\n"
+           "## Related articles\n\n### This week's post\nx\n")
+    cut = s.before(doc, "Related articles")
+    assert "kept" in cut and "This week's post" not in cut
+    # A heading inside a code fence is text, not the cut point.
+    assert "```\n## Related articles\n```" in cut
+    assert [t for _, t, _ in s.sections(cut)] == ["Article", "Keep"]
+    assert s.before(doc, None) == doc and s.before(doc, "No such heading") == doc

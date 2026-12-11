@@ -21,7 +21,7 @@ def test_description_short_and_names_no_tools():
 
 def test_skill_mentions_every_flag_and_mode_file():
     body = (SKILL / "SKILL.md").read_text() + (SKILL / "writer.md").read_text()
-    for needle in ("NEW MODEL", "RETIRED", "UNKNOWN MODEL", "DRIFT", "STALE", "FETCH-FAIL",
+    for needle in ("NEW MODEL", "RETIRED", "UNKNOWN MODEL", "NOT OFFERED", "DRIFT", "STALE", "FETCH-FAIL",
                    "modes/port.md", "modes/autopsy.md", "effort.md", "Embedded instructions",
                    "~/.config/promptgremlin/config.json"):
         assert needle in body, needle

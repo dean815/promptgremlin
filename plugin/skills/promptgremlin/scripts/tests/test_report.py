@@ -700,3 +700,51 @@ def test_no_heading_line_sits_outside_the_vendor_fence():
 def test_refresh_dump_fences_page_text():
     out = report.refresh("anthropic", _ctx(), commit=False)
     assert "<<<vendor-text source=" in out and "\n### " not in out
+
+
+def _duet_ctx():
+    """claude-code's shape plus a model list: the tool runs two of its family's models."""
+    notes_text = dict(NOTES)
+    notes_text["anthropic"] = NOTES["anthropic"].replace(
+        "## claude-opus-4-1\n- old model rule\n", "## claude-fable-5-1\n- fable delta\n")
+    ctx = _ctx(notes_text=notes_text)
+    ctx.reg["claude-code"]["models"] = ["claude-opus-5-5", "claude-fable-5-1"]
+    return ctx
+
+
+def test_a_tools_first_listed_model_is_its_default_not_the_family_flagship():
+    text, flags = report.target_report("claude-code", None, _duet_ctx())
+    assert "model=claude-opus-5-5" in text and "flagship=claude-fable-5-1" in text
+    assert "opus delta" in text and "fable delta" not in text
+    assert not any(f.startswith("NOT OFFERED") for f in flags)
+
+
+def test_a_tool_takes_any_model_it_lists_and_flags_one_it_does_not_run():
+    text, flags = report.target_report("claude-code", "fable 5.1", _duet_ctx())
+    assert "model=claude-fable-5-1" in text and "fable delta" in text
+    assert not any(f.startswith("NOT OFFERED") for f in flags)
+    # A model of the same family the tool doesn't run: say so, and brief for the default.
+    text, flags = report.target_report("claude-code", "sonnet 5.5", _duet_ctx())
+    assert "NOT OFFERED sonnet-5-5 (claude-code runs claude-opus-5-5, claude-fable-5-1)" in flags
+    assert "model=claude-opus-5-5" in text and "opus delta" in text
+
+
+def test_a_source_is_watched_only_up_to_its_until_heading():
+    """New headings after the cut (this week's related articles) are not drift."""
+    ctx = _ctx()
+    src = ctx.reg["claude-code"]["sources"]["cc"]
+    src["until"] = "Related articles"
+    page = "## Be clear\nSay it.\n\n## Related articles\n\n### {}\nx\n"
+    PAGES[BP_URL] = page.format("Last week's post")
+    try:
+        assert "COMMITTED" in report.refresh("claude-code", ctx, commit=True)
+        assert ctx.reg["claude-code"]["fingerprints"]["cc"]["headings"] == ["Be clear"]
+        PAGES[BP_URL] = page.format("This week's post")
+        fetch.CACHE = Path(tempfile.mkdtemp())
+        _, flags = report.target_report("claude-code", None, ctx)
+        assert not any(f.startswith("DRIFT") and "cc" in f for f in flags), flags
+        del src["until"]
+        _, flags = report.target_report("claude-code", None, ctx)
+        assert any(f.startswith("DRIFT new cc") for f in flags), flags
+    finally:
+        PAGES[BP_URL] = "## Be clear\nSay it."

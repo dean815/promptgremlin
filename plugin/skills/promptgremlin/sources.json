@@ -3263,6 +3263,132 @@
       }
     }
   },
+  "claude-duet": {
+    "kind": "tool",
+    "aliases": [
+      "duet"
+    ],
+    "uses": [
+      "anthropic"
+    ],
+    "models": [
+      "claude-opus-5-5",
+      "claude-fable-5-2"
+    ],
+    "sources": {
+      "tutorial": {
+        "url": "https://academy.claude.com/tutorials/use-claude-duet",
+        "format": "html",
+        "watch": [
+          "How Claude Duet is different from Claude",
+          "Put its proactivity to work",
+          "1. Set up Claude Duet",
+          "2. Get something off your plate",
+          "3. Hand it bigger jobs",
+          "4. How you will hear back",
+          "5. Keeping track of your work",
+          "Known limitations"
+        ]
+      },
+      "get-started": {
+        "url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+        "format": "html",
+        "watch": [
+          "How Claude Duet works",
+          "Example requests",
+          "Keep track of tasks",
+          "Work with projects, Claude Code, and Cowork",
+          "Limitations",
+          "Privacy, safety, and control",
+          "Choose when Claude Duet asks first"
+        ]
+      },
+      "safety": {
+        "url": "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security",
+        "format": "html",
+        "until": "Related articles",
+        "watch": [
+          "You approve important actions",
+          "Your information is handled with discretion"
+        ]
+      }
+    },
+    "fingerprints": {
+      "tutorial": {
+        "sections": {
+          "How Claude Duet is different from Claude": "sha256:0fa7cd4a5c11a101",
+          "Put its proactivity to work": "sha256:639a5bccb4527c69",
+          "1. Set up Claude Duet": "sha256:7a0c5e3a126d0aed",
+          "2. Get something off your plate": "sha256:c5efb3263ecae470",
+          "3. Hand it bigger jobs": "sha256:9dbbfee38b422ca9",
+          "4. How you will hear back": "sha256:b8a295e0b959c7c3",
+          "5. Keeping track of your work": "sha256:90df6a9875574f74",
+          "Known limitations": "sha256:fbe2d9bc157f9d42"
+        },
+        "headings": [
+          "How Claude Duet is different from Claude",
+          "Put its proactivity to work",
+          "1. Set up Claude Duet",
+          "2. Get something off your plate",
+          "3. Hand it bigger jobs",
+          "4. How you will hear back",
+          "5. Keeping track of your work",
+          "6. Pause it or delete its data",
+          "Known limitations"
+        ]
+      },
+      "get-started": {
+        "sections": {
+          "How Claude Duet works": "sha256:721da3dd865af493",
+          "Example requests": "sha256:6d72de3cf44d6605",
+          "Keep track of tasks": "sha256:8493cd4dc521f10f",
+          "Work with projects, Claude Code, and Cowork": "sha256:f34405563310add4",
+          "Limitations": "sha256:e56f9dcd97109629",
+          "Privacy, safety, and control": "sha256:4cdcee9bce2a176b",
+          "Choose when Claude Duet asks first": "sha256:6f9d6eef1d78fbf0"
+        },
+        "headings": [
+          "Who can get access",
+          "Why you might not have access yet",
+          "How Claude Duet works",
+          "Example requests",
+          "Keep track of tasks",
+          "Get the app",
+          "Manage Claude Duet on a Team plan",
+          "Connect your apps",
+          "Partner integrations",
+          "Search your past chats",
+          "Work with projects, Claude Code, and Cowork",
+          "Limitations",
+          "Pricing and usage limits",
+          "Privacy, safety, and control",
+          "Choose when Claude Duet asks first",
+          "What Claude can see when you take control of the cloud browser",
+          "Pause background work",
+          "Delete your data",
+          "Delete your organization's data",
+          "Purchases with Link and Shop Pay",
+          "Send feedback",
+          "Where you can access Claude Duet",
+          "Related Articles"
+        ]
+      },
+      "safety": {
+        "sections": {
+          "You approve important actions": "sha256:bb383cd05312f408",
+          "Your information is handled with discretion": "sha256:b786c586370de3ac"
+        },
+        "headings": [
+          "You approve important actions",
+          "Your information is handled with discretion",
+          "You have visibility into tasks and connectors",
+          "Credentials and the browser are isolated from the model",
+          "How we tested Claude Duet",
+          "Building this with you"
+        ]
+      }
+    }
+  },
   "guide-research": {
     "kind": "guide",
     "aliases": [],

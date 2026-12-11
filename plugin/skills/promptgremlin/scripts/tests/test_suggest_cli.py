@@ -344,3 +344,19 @@ def test_a_snapshot_that_still_breaks_the_suggestion_gives_way_to_the_bundled_co
     finally:
         S.choose = real
     assert code == 0 and len(calls) == 2 and "(bundled" in text.splitlines()[0], text
+
+
+def test_a_tool_with_a_default_model_recommends_it_and_says_so():
+    """claude-duet runs Opus 5.5 unless switched in its settings, a switch not every plan has, so
+    Opus is the recommended line whatever the scores say. (The frozen notes here carry Fable
+    5.1, which Duet doesn't list, so Opus is the only candidate.)"""
+    _setup()
+    code, text = _run("--type", "general", "--target", "duet", "--surface", "plan")
+    assert code == 0 and "| pool target |" in text.splitlines()[0]
+    assert _line(text, "Best quality").startswith("Best quality (Recommended): claude-duet, claude-opus-5-5")
+    assert "sonnet" not in text.split("Also consider")[0] and "haiku" not in text.split("Also consider")[0]
+    assert _line(text, "Tool default") == ("Tool default: claude-duet runs claude-opus-5-5 unless you "
+                                           "switch it in its settings; not every plan can switch.")
+    assert text.index("Tool default:") < text.index("Also consider:") < text.index("Data:")
+    # A target without a model list prints no such line.
+    assert "Tool default:" not in _run("--type", "build", "--target", "claude-code")[1]

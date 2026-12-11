@@ -198,7 +198,8 @@ def _collect(key, model, ctx, expand_all=False):
                 flags.append(f"DRIFT unfingerprinted {fp_key}")
                 continue
             fp = stored_fps.get(fp_key, {})
-            for kind, detail, body in S.drift(fp_key, f.text, src.get("watch", ["##"]), fp):
+            page = S.before(f.text, src.get("until"))
+            for kind, detail, body in S.drift(fp_key, page, src.get("watch", ["##"]), fp):
                 if kind == "changed":
                     flags.append(f"DRIFT {detail}")
                     changed.append((detail, body))
@@ -213,6 +214,13 @@ def _collect(key, model, ctx, expand_all=False):
         parts.append(f"## {chosen}\n\n{notes.blocks[chosen]}")
     if "Effort" in notes.blocks:
         parts.append(f"## {key}: Effort\n\n{notes.blocks['Effort']}")
+    offered = entry.get("models") or []
+    if offered:
+        # The tool runs only these models of the families it uses; the first is its default.
+        hit = L.match_model(model, offered) if model else offered[0]
+        if hit is None:
+            flags.append(f"NOT OFFERED {L.norm_id(model)} ({key} runs {', '.join(offered)})")
+        model = hit or offered[0]
     for used in entry.get("uses", []):
         sub = _collect(used, model, ctx, expand_all)
         parts += sub.parts
@@ -391,7 +399,7 @@ def refresh(key, ctx, commit=False):
             # Check if source is live for commit
             if commit and (f.error or f.state != "live") and not src.get("optional"):
                 not_live_sources.append(fp_key)
-            found, missing, heads = S.watched(f.text, src.get("watch", ["##"]))
+            found, missing, heads = S.watched(S.before(f.text, src.get("until")), src.get("watch", ["##"]))
             out.append(f"## {fp_key} ({url}, {len(f.text)} chars, {f.state} {f.date})")
             out.append("headings: " + (" | ".join(S.label(h) for h in heads) or "(none)"))
             if missing:

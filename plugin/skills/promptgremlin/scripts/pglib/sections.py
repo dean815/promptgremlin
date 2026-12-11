@@ -32,9 +32,10 @@ def fence_step(line, open_ticks):
 
 
 def _invisible(text):
-    """Drop format characters (zero-width spaces and joiners, bidi controls, BOM): vendor pages
-    put U+200B in headings, and the keys stored in sources.json must not carry them."""
-    return "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
+    """Drop format characters (zero-width spaces and joiners, bidi controls, BOM) and private-use
+    ones (an icon-font glyph a page hangs on each heading as its anchor link): vendor pages put
+    U+200B or U+E099 in headings, and the keys stored in sources.json must not carry them."""
+    return "".join(ch for ch in text if unicodedata.category(ch) not in ("Cf", "Co"))
 
 
 def _title(raw):
@@ -71,6 +72,22 @@ def sections(text):
     if title is not None:
         out.append((level, title, "\n".join(buf).strip()))
     return out
+
+
+def before(text, title):
+    """The page up to the first heading called `title`, or all of it when there is none or no
+    title is given. An article page ends in a "related articles" block whose headings change
+    every week; a source names that heading as its `until`, so only the article is watched."""
+    if not title:
+        return text
+    lines, fence = text.splitlines(), None
+    for i, line in enumerate(lines):
+        was, fence = fence, fence_step(line, fence)
+        if was is None and fence is None:
+            m = HEADING.match(line)
+            if m and _title(m.group(2)) == title:
+                return "\n".join(lines[:i])
+    return text
 
 
 def h2_blocks(text):

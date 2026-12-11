@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.5.0
+
+New target: Claude Duet, Anthropic's proactive work agent (`claude-duet`, alias `duet`).
+- Notes from Anthropic's Academy tutorial, the Help Center's getting-started article and the
+  Duet safety article: hand over a responsibility in a short message, say what comes back for
+  approval, what a standing rule can't cover, which private details it never sends, and what is
+  out of its reach. Anthropic has published no prompting guide for Duet, and the notes say so.
+- The Claude model counts too. A Duet briefing adds the `anthropic` notes for Opus 5.5, Duet's
+  default, or for Fable 5.2 when you name it. A model Duet doesn't run gets a `NOT OFFERED` flag.
+- Model suggestions for Duet compare only those two models, recommend the default, and add a
+  "Tool default" line, since not every plan can switch.
+- A source can name the heading where its article ends (`until`), so a page's weekly "related
+  articles" list isn't read as a change. Headings lose icon-font glyphs (Claude Academy's anchor
+  links), as they already lost zero-width characters.
+- Three more hosts: `academy.claude.com`, `support.claude.com` and `claude.com`. The user agent
+  is now `promptgremlin/3.5`.
+
 ## 3.4.3
 
 The daily scoreboard build is green again.
