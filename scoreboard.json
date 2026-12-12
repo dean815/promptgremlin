@@ -1,15 +1,15 @@
 {
  "version": 1,
- "built_at": "2026-12-11T22:22:51Z",
+ "built_at": "2026-12-12T21:00:39Z",
  "sources": {
   "lmarena": {
    "licence": "CC BY 4.0",
    "published": {"text": "2026-11-22", "webdev": "2026-12-10", "agent": "2026-12-10", "search": "2026-11-19", "document": "2026-11-30", "text_to_image": "2026-12-08", "image_edit": "2026-12-08", "text_to_video": "2026-11-30", "image_to_video": "2026-11-30"}
   },
-  "epoch": {"licence": "CC BY 4.0", "zip_built": "2026-12-11"},
+  "epoch": {"licence": "CC BY 4.0", "zip_built": "2026-12-12"},
   "models.dev": {"licence": "MIT"},
   "litellm": {"licence": "MIT"},
-  "openrouter": {"fetched": "2026-12-11"},
+  "openrouter": {"fetched": "2026-12-12"},
   "livebench": {"release": "20261106", "base": "https://livebench.ai/data/"}
  },
  "boards": {
@@ -263,7 +263,7 @@
     "lmarena:agent": [{"effort": "max", "score": -0.0001, "lo": -0.0268, "hi": 0.0266}],
     "epoch:eci": {"score": 156.77, "lo": 154.68, "hi": 159.02}
    },
-   "price": {"in": 1.1952, "out": 4.1831, "from": "models.dev"},
+   "price": {"in": 1.4, "out": 4.4, "from": "majority"},
    "efforts": {
     "levels": [
      "low",
@@ -1729,7 +1729,7 @@
    "family": "qwen",
    "name": "Qwen3.8 Flash",
    "metrics": {},
-   "price": {"in": 0.113, "out": 0.382, "from": "majority"},
+   "price": {"in": 0.15, "out": 0.47, "from": "majority"},
    "efforts": {
     "levels": [
      "low",
@@ -1867,7 +1867,7 @@
     "lmarena:agent": [{"effort": "max", "score": -0.0031, "lo": -0.008, "hi": 0.0018}],
     "epoch:eci": {"score": 156.84, "lo": 155.07, "hi": 158.83}
    },
-   "price": {"in": 0.15, "out": 0.6, "from": "models.dev"},
+   "price": {"in": 0.15, "out": 0.6, "from": "majority"},
    "efforts": {
     "levels": [
      "low",
