@@ -1,15 +1,15 @@
 {
  "version": 1,
- "built_at": "2026-12-19T10:58:51Z",
+ "built_at": "2026-12-20T11:07:26Z",
  "sources": {
   "lmarena": {
    "licence": "CC BY 4.0",
    "published": {"text": "2026-12-18", "webdev": "2026-12-18", "agent": "2026-12-18", "search": "2026-11-19", "document": "2026-11-30", "text_to_image": "2026-12-16", "image_edit": "2026-12-16", "text_to_video": "2026-12-16", "image_to_video": "2026-12-16"}
   },
-  "epoch": {"licence": "CC BY 4.0", "zip_built": "2026-12-19"},
+  "epoch": {"licence": "CC BY 4.0", "zip_built": "2026-12-20"},
   "models.dev": {"licence": "MIT"},
   "litellm": {"licence": "MIT"},
-  "openrouter": {"fetched": "2026-12-19"},
+  "openrouter": {"fetched": "2026-12-20"},
   "livebench": {"release": "20261216", "base": "https://livebench.ai/data/"}
  },
  "boards": {
@@ -3159,6 +3159,9 @@
   "UNMAPPED lmarena:image_to_video PixVerse V5.6 @1299",
   "UNMAPPED lmarena:image_to_video Kling 2.6 Pro @1294",
   "PRICE-MISMATCH glm-5-4",
+  "PRICE-MISMATCH gemini-3-8-flash",
+  "PRICE-MISMATCH gemini-3-6-flash",
+  "PRICE-MISMATCH gemini-3-7-flash",
   "PRICE-MISMATCH glm-5-3",
   "PRICE-MISMATCH glm-5-3-flash",
   "PRICE-MISMATCH glm-5-3-flashx",
