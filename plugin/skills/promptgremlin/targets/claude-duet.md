@@ -1,7 +1,7 @@
 ---
 family: claude-duet
 kind: tool
-last_verified: 2026-12-11
+last_verified: 2026-12-22
 sources: [tutorial, get-started, safety]
 ---
 ## All models
@@ -18,4 +18,4 @@ sources: [tutorial, get-started, safety]
 - Background work spends the plan's limits; big jobs (a financial model, a deck) spend more. (tutorial#Known limitations, #3. Hand it bigger jobs)
 
 ## Effort
-Not set in the prompt. Duet runs Opus 5.5 and picks the effort per job. Max, Ultra and most Team Premium seats can switch to Fable 5.2 or fix an effort level in Settings; Pro and Team Standard can't. Fable and higher levels use plan limits faster. Write for Opus 5.5 unless the person says they switched. (get-started#Limitations)
+Not set in the prompt. Pro, Max and Ultra can pick a model and effort in Settings (Team and Enterprise if the org allows); Fable needs Max, Ultra or most Team Premium seats. Briefs, check-ins and schedules keep Duet's defaults. Fable and higher levels use plan limits faster. Write for Opus 5.6 unless the person names another. (get-started#Limitations; hand-written: default model unnamed, Opus 5.6 assumed)

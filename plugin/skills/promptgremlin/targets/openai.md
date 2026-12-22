@@ -1,7 +1,7 @@
 ---
 family: openai
 kind: family
-last_verified: 2026-12-11
+last_verified: 2026-12-22
 sources: [prompt-engineering, latest-model, gpt-6-guide, gpt-6-2-guide, effort, chatgpt]
 ---
 ## All models
@@ -18,7 +18,7 @@ sources: [prompt-engineering, latest-model, gpt-6-guide, gpt-6-2-guide, effort, 
 - Behavior advice is per generation: GPT-6.3, GPT-6.2, and GPT-6 each have their own guide. Use the target model's block, and test any advice borrowed from another generation. (hand-written: pointer)
 
 ## Effort
-API: `reasoning.effort` (Responses) or `reasoning_effort` (Chat Completions). 6.3 Astra takes `low`, `medium`, `high`, `xhigh`, `max`; 6.2 Sol rejects `none`; 6.1 Terra, Luna accept it. Start: GPT-6.2 Sol `medium`. Codex: Low, Medium, High, Extra High. ChatGPT app: write `Effort: <low|medium|high> (ChatGPT app: the model picker's thinking/effort option, pick the nearest; not API reasoning.effort)`, or "not settable here" if the plan has no such option. Don't invent app option names, but still give the line. (effort#Reasoning effort, gpt-6-2-guide#Update API and model parameters, hand-written)
+API: `reasoning.effort` (Responses), `reasoning_effort` (Chat). 6.3 Astra takes `low`, `medium`, `high`, `xhigh`, `max` (Responses); 6.2 Sol rejects `none`; 6.1 Terra, Luna take it. Start: GPT-6.3 Astra `medium`; GPT-6.2 Sol `medium`. Codex: Low, Medium, High, Extra High. ChatGPT app: write `Effort: <low|medium|high> (ChatGPT app: nearest thinking option in the model picker; not API reasoning.effort)`, or "not settable here" if the plan has no such option. Don't invent option names; still give the line. (effort#Reasoning effort, gpt-6-2-guide#Update API and model parameters, hand-written)
 
 ## gpt-6-3-astra
 - Flagship. Start from the existing prompt and cut broad formatting, coding-style, and frontend-design instructions one at a time, keeping the conventions and output formats the app relies on. (latest-model#Prompting best practices)

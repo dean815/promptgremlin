@@ -114,7 +114,7 @@ default, so quick mode keeps its four questions.
 
 A `Tool default:` line means the tool runs that model unless the person changes
 it in the tool's settings, and their plan may not let them (claude-duet: Opus
-5.5; Fable 5.2 only where the plan can switch). The script puts (Recommended)
+5.6; Fable 5.2 only where the plan can switch). The script puts (Recommended)
 on that model. Offer the other model as a switch "if your plan allows it",
 never as the default.
 

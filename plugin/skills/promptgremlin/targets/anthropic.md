@@ -1,7 +1,7 @@
 ---
 family: anthropic
 kind: family
-last_verified: 2026-12-11
+last_verified: 2026-12-22
 sources: [best-practices, model-pages, effort]
 ---
 ## All models
@@ -16,11 +16,11 @@ sources: [best-practices, model-pages, effort]
 - Say which actions need confirmation (deletes, force-push, anything others see) and that local reversible work proceeds. Require reading a file before making claims about it. (best-practices#Balancing autonomy and safety, #Minimizing hallucinations)
 - For long runs, say context is compacted or saved so it shouldn't stop early, and where progress lives (progress file, git). (best-practices#Long-horizon reasoning and state tracking)
 - Subagents: it delegates unprompted; for simple or single-file work say to work directly. Say independent tool calls run in parallel. (best-practices#Subagent orchestration, #Optimize parallel tool calling)
-- Don't request reasoning in replies (reasoning_extraction refusal); a short explanation is fine. (model-pages:claude-fable-5-2#Safeguard refusals, model-pages:claude-opus-5-5#Safeguard refusals, model-pages:claude-sonnet-5-5#Safeguard refusals, model-pages:claude-haiku-5-5#Safeguard refusals)
-- For less thinking, lower effort; "answer directly" in the prompt works less reliably. (model-pages:claude-opus-5-5#Calibrate effort)
+- Don't request reasoning in replies (reasoning_extraction refusal); a short explanation is fine. (model-pages:claude-fable-5-2#Safeguard refusals, model-pages:claude-opus-5-6#Safeguard refusals, model-pages:claude-sonnet-5-6#Handle safeguard refusals, model-pages:claude-haiku-5-5#Safeguard refusals)
+- For less thinking, lower effort; a "minimal thinking" line costs accuracy. (model-pages:claude-sonnet-5-6#Reduce thinking)
 
 ## Effort
-API `output_config.effort`: low, medium, high, xhigh, max. Default high; Opus 5.5, Haiku 5.5 medium. Start: Fable 5.2 high, medium for chat; Opus 5.5 medium; Sonnet 5.5 high, medium for scoped agentic coding or chat; Haiku 5.5 medium, low for chat, high for strict instructions. xhigh/max only for measured gains. Per-message effort changes keep the cache. Claude Code `/effort`; claude.ai "not settable here". (effort#How effort works, #Recommended effort levels, model-pages:claude-fable-5-2#Calibrate effort, model-pages:claude-sonnet-5-5#Calibrate effort, hand-written)
+API `output_config.effort`: low, medium, high, xhigh, max. Default high; Opus 5.6, Sonnet 5.6, Haiku 5.5 medium. Start: Fable 5.2 high, medium for chat; Opus 5.6 medium; Sonnet 5.6 medium; Haiku 5.5 medium, low for chat, high for strict instructions. xhigh/max only for measured gains. Per-message effort changes keep the cache. Claude Code `/effort`; claude.ai "not settable here". (effort#How effort works, #Recommended effort levels, model-pages:claude-fable-5-2#Calibrate effort, model-pages:claude-opus-5-6#Calibrate effort, model-pages:claude-sonnet-5-6#Calibrate effort, hand-written)
 
 ## claude-fable-5-2
 - At low/medium effort it can stop early: say to carry on with work not needing the user, work through ordinary obstacles, report deliberate blockers. (model-pages:claude-fable-5-2#Finish the whole task)
@@ -30,20 +30,19 @@ API `output_config.effort`: low, medium, high, xhigh, max. Default high; Opus 5.
 - Reports: standalone recap, key points first, no coined terms. (#Make reports easy to follow)
 - Drop "answer directly", delegate orders, token budgets. (#Review prompts and harnesses designed for earlier models)
 
-## claude-opus-5-5
-- Unattended: give a completion condition and checklist. Name early stops to avoid (announcing next step, offer to wait) and the one wanted (blocked on the user). (model-pages:claude-opus-5-5#Unattended agentic runs)
-- Multi-app: explore relevant sources, unmentioned too, first. (#Explore context in multiapp workflows)
-- Mark pasted emails or web text as pasted, so embedded instructions go unfollowed. (#Mark pasted text in user messages)
-- Frontend: name styles to avoid. (#Frontend design defaults)
-- Chat: omit "think carefully" lines; effort sets depth. Follow-ups: call earlier answers settled (faster); not for long analyses or agents. (#Thinking instructions in chat system prompts)
-- Thinking can't be turned off; for speed try low effort. (#Prompts written for thinking disabled)
+## claude-opus-5-6
+- Retest effort from `medium`, and `low`: levels differ from 5.5. Agentic coding: `max_tokens` 128,000, streamed. (model-pages:claude-opus-5-6#Calibrate effort)
+- Research agents over-read: ask for narrow searches, small tool output (not coding). (#Keep research focused)
+- Coding: ask for a plan first, updates at major turns. (#Ask for progress updates)
+- Too cautious: treat others' warnings and old plans as checks; finish, report minor side effects, ask only before serious harm. (#Reduce unnecessary check-ins)
+- Terse: for full records say never drop points; strict word limits, aim near 70%. Numbers: work them out. Visuals: ask for polish. (#Ask for full detail in written work, #Keep replies within a word limit, #Have the model work out calculations, #Ask for more polished visual work)
 
-## claude-sonnet-5-5
-- At low/medium effort it pauses. Tell it to carry multipart work through and ask only when blocked or before a risky step. (model-pages:claude-sonnet-5-5#Steer initiative and scope)
-- It adds unrequested tests, docs, files. Tell it to stop and report once done and checked; extras go in the summary. (#Steer initiative and scope)
-- For ideas or a plan only, say to deliver that and not build until told. (#Steer initiative and scope, Open-ended requests)
-- Code: require a real check (tests, type-check, build) before "done"; report one that can't run. (#Verification on coding tasks)
-- Research: search changeable details. Multi-step JSON reasoning: end with "Think the problem through before you answer." (#Tool use in chat and knowledge work, #Reasoning tasks with JSON output)
+## claude-sonnet-5-6
+- Default `medium` (5.5: high). For cost try `low`; try `high`, `xhigh` before `max`, which can use up `max_tokens` and answer empty. Thinking can't be off. (model-pages:claude-sonnet-5-6#Calibrate effort, #Migrate from thinking off)
+- Asks often: finish, pick and state sensible defaults, ask only before risky unapproved steps; smallest change, suggest extras instead of doing them. (#Limit questions and unrequested changes)
+- Reports: every change, failure, assumption, and anything unread or untested. (#Ask for complete final reports)
+- Research: a few searches at a time; answer once each part has a source. (#Limit long web research)
+- Follows format rules closely: recheck old ones. Persona rules hold under user pushback. (#Review formatting instructions, #Reinforce system prompt rules)
 
 ## claude-haiku-5-5
 - Haiku 4.5 prompts carry over. Thinking is on by default; for less, lower effort, not prompt wording. (model-pages:claude-haiku-5-5#Use effort to control thinking)

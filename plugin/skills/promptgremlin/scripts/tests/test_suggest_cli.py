@@ -347,10 +347,15 @@ def test_a_snapshot_that_still_breaks_the_suggestion_gives_way_to_the_bundled_co
 
 
 def test_a_tool_with_a_default_model_recommends_it_and_says_so():
-    """claude-duet runs Opus 5.5 unless switched in its settings, a switch not every plan has, so
-    Opus is the recommended line whatever the scores say. (The frozen notes here carry Fable
-    5.1, which Duet doesn't list, so Opus is the only candidate.)"""
+    """claude-duet runs its listed default unless switched in its settings, a switch not every plan
+    has, so it is the recommended line whatever the scores say. The frozen notes and snapshot here
+    predate the shipped default, so the copied Duet entry is pinned to their Opus 5.5. (They carry
+    Fable 5.1, which Duet doesn't list, so Opus is the only candidate.)"""
     _setup()
+    src = guidance.SKILL_DIR / "sources.json"
+    reg = json.loads(src.read_text(encoding="utf-8"))
+    reg["claude-duet"]["models"] = ["claude-opus-5-5", "claude-fable-5-2"]
+    src.write_text(json.dumps(reg), encoding="utf-8")
     code, text = _run("--type", "general", "--target", "duet", "--surface", "plan")
     assert code == 0 and "| pool target |" in text.splitlines()[0]
     assert _line(text, "Best quality").startswith("Best quality (Recommended): claude-duet, claude-opus-5-5")

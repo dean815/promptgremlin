@@ -80,7 +80,7 @@ task from public leaderboard data, always beside the best-value option (unless
 they are the same model). With no target named it compares every vendor; with a
 target it compares that target's current models and adds an "Also consider"
 line when another vendor is clearly better or cheaper. A tool with a default
-model you may not be able to change (Claude Duet runs Opus 5.5 unless your plan
+model you may not be able to change (Claude Duet runs Opus 5.6 unless your plan
 lets you switch) recommends that default and says so on a "Tool default" line. It also says how your
 current session's model compares. To run it yourself, from this plugin folder:
 
@@ -158,7 +158,7 @@ Tools and products (a tool that sits on a model family also loads that family's 
 - `notion-ai`: `notion`, `notion-agents`
 - `jev`: `typesafe`
 - `grok-bot`: `grokbot`, `grok-bots` (also loads `xai` notes)
-- `claude-duet`: `duet` (also loads `anthropic` notes, for Opus 5.5 unless you name Fable 5.2,
+- `claude-duet`: `duet` (also loads `anthropic` notes, for Opus 5.6 unless you name Fable 5.2,
   the two models Duet runs)
 
 ## Install
@@ -242,7 +242,7 @@ Full details: [PRIVACY.md](https://github.com/dean815/promptgremlin/blob/main/PR
 
     {
       "default_target": "claude-code",
-      "pin_model": "opus-5-5",
+      "pin_model": "opus-5-6",
       "context_sources": ["a skill or folder the prompt may draw on"],
       "clipboard": "pbcopy",
       "interview": "quick",

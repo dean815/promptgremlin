@@ -38,11 +38,17 @@ def _invisible(text):
     return "".join(ch for ch in text if unicodedata.category(ch) not in ("Cf", "Co"))
 
 
+# A heading attribute block such as `{#new-model}` or `{#stable .hide-from-toc}`: Google's docs
+# moved to it in December 2026, and leaving it in made every watched heading look missing.
+ATTR_BLOCK = re.compile(r"\s*\{[#.][^{}]*\}\s*$")
+
+
 def _title(raw):
-    """Heading text without inline HTML such as <span id="x"/> or invisible characters; the raw
-    text if nothing is left."""
+    """Heading text without inline HTML such as <span id="x"/>, a trailing {#anchor} attribute
+    block, or invisible characters; the raw text if nothing is left."""
     raw = _invisible(raw)
-    return INLINE_TAG.sub("", raw).strip() or raw.strip()
+    t = ATTR_BLOCK.sub("", INLINE_TAG.sub("", raw)).strip()
+    return t or raw.strip()
 
 
 def strip_frontmatter(text):

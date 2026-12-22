@@ -1,7 +1,7 @@
 ---
 family: meta
 kind: family
-last_verified: 2026-12-11
+last_verified: 2026-12-22
 sources: [reasoning, glimmer-prompting, llama-prompting]
 ---
 ## All models

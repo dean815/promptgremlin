@@ -127,7 +127,7 @@ def test_a_tools_listed_models_are_models_its_family_notes_cover():
     from pglib import notes
     reg = registry.load(SKILL / "sources.json")
     listed = {k: e["models"] for k, e in reg.items() if e.get("models")}
-    assert listed == {"claude-duet": ["claude-opus-5-5", "claude-fable-5-2"]}
+    assert listed == {"claude-duet": ["claude-opus-5-6", "claude-fable-5-2"]}
     for key, models in listed.items():
         known = [m for u in reg[key]["uses"] for m in notes.model_ids(notes.load(SKILL / "targets" / f"{u}.md"))]
         assert set(models) <= set(known), (key, models, known)

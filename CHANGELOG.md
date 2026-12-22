@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.5.1
+
+New model notes, checked against the vendors' pages of 2026-12-22:
+- Anthropic: Claude Opus 5.6 and Claude Sonnet 5.6 replace the Opus 5.5 and Sonnet 5.5 blocks
+  (both moved to Anthropic's legacy list). The Effort block now has Sonnet 5.6 defaulting to
+  `medium`. Claude Duet briefings assume Opus 5.6, since Duet's help page no longer names its
+  default model and Pro, Max and Ultra can now pick one in Settings.
+- Google: Gemini Helium (`gemini-helium`), now Google's default general-purpose model, with
+  five thinking levels (`minimal` to `xhigh`, default `high`). Hydrogen's block points to it.
+- OpenAI: GPT-6.3 Astra's effort line adds its `medium` default and that `max` is Responses-only.
+- TypeSafe: Jev 1.16 (`jev-1.16.0`), the first long-term-support release.
+
+Fixes:
+- Headings drop a trailing `{#anchor}` attribute block. Google's docs added these in December,
+  which made every watched Google heading look missing and hid real drift.
+- Gemini's model list now catches ids without a "4" (`gemini-helium`); Meta's skips Muse Video,
+  a video model the text-model notes don't cover.
+
 ## 3.5.0
 
 New target: Claude Duet, Anthropic's proactive work agent (`claude-duet`, alias `duet`).

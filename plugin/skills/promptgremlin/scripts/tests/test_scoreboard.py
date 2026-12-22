@@ -768,7 +768,7 @@ def test_a_tool_with_a_model_list_offers_only_those_models():
     assert S.default_model("claude-code", reg) == "claude-sonnet-5-5"
     assert S.default_model("claude-code", REG) is None and S.default_model(None, REG) is None
     # The shipped Duet entry: two models of the family it uses, Opus the default.
-    assert S.default_model("claude-duet", REG) == "claude-opus-5-5"
+    assert S.default_model("claude-duet", REG) == "claude-opus-5-6"
     assert REG["claude-duet"]["uses"] == ["anthropic"] and "claude-duet" not in S.AGENT_TOOLS
 
 

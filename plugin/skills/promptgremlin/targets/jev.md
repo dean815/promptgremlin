@@ -1,7 +1,7 @@
 ---
 family: jev
 kind: tool
-last_verified: 2026-12-11
+last_verified: 2026-12-22
 sources: [models, primitives]
 ---
 ## All models
@@ -42,9 +42,13 @@ sources: [models, primitives]
 }
 ```
 
+## jev-1-16-0
+- Newest model, launched 2026-12-16, and what `jev-preview` points to (`jev-latest` is still 1.14). Pin it as `"model": "jev-1.16.0"`, since aliases can change answers when they move. (models#Aliases, #Pinning a model version)
+- First long-term-support model: 24 months, to at least 2028-12-16. Same limits, inputs and question types as 1.14, `box` included; recheck tuned confidence thresholds before switching. (models#Current models, #Long-term support)
+
 ## jev-1-14-0
-- Newest release and what `jev-latest` points to. Send `"model": "jev-1.14.0"` (dots) to pin it, or `jev-latest` to follow the newest stable release; the alias can change answers when a release ships. `jev-preview` can run ahead of `jev-latest`; it is the same model for now. (models#Aliases)
-- The only version with `box` questions; a box always returns a location, so pair it with a `noul` asking whether the target is present. (models#Current models; primitives#What comes back)
+- What `jev-latest` points to (the SDK default). Send `"model": "jev-1.14.0"` (dots) to pin it. (models#Aliases)
+- Has `box` questions (1.13 does not); a box always returns a location, so pair it with a `noul` asking whether the target is present. (models#Current models; primitives#What comes back)
 - Budget: 64k tokens for `state` plus all questions, 32k for `state` plus any one question, so keep state and each `instructions` compact. The header `TypeSafe-Danger-Zone-Long-Context: true` raises both to 262k; longer requests are slower and may be less accurate. (models#Current models, #Context length)
 
 ## jev-1-13-0
