@@ -1,5 +1,7 @@
 import json
 import re
+import shutil
+import tempfile
 from pathlib import Path
 
 from pglib import names as N
@@ -105,19 +107,82 @@ def test_seed_maps_live_spellings():
     assert N.canonical("lmarena", "GPT-6 Sol (Max)", aliases) != "gpt-6-1-sol"
 
 
-def test_every_note_model_has_an_alias_entry():
-    """Family note ids carry their own family; media tool ids carry their vendor's family."""
+# Non-family targets whose model blocks are a family vendor's models, so each id needs
+# an alias entry with that vendor's family.
+MEDIA_FAMILY = {"nano-banana": "gemini", "google-video": "gemini", "gpt-image": "openai", "sora": "openai"}
+
+# Targets with model blocks but no alias entries. Their vendors are not family targets,
+# and test_alias_file_is_valid only accepts entries under a known family.
+NO_ALIAS_TARGETS = {
+    "midjourney",  # Midjourney's own version names (v9, v8-2)
+    "runway",      # Runway's Gen models
+    "elevenlabs",  # ElevenLabs voice models
+    "jev",         # Jev release numbers, not models
+}
+
+
+def alias_problems(reg, ids, aliases):
+    """Every model block id must have an alias entry with the right family.
+    A non-family target with model blocks that is on neither list above is a problem too,
+    so a new target can't skip the check without saying so."""
+    out = []
+    for key, e in reg.items():
+        mids = ids.get(key, [])
+        if not mids or key in NO_ALIAS_TARGETS:
+            continue
+        fam = key if e["kind"] == "family" else MEDIA_FAMILY.get(key)
+        if fam is None:
+            out.append(f"{key}: has model blocks but is in neither MEDIA_FAMILY nor NO_ALIAS_TARGETS")
+            continue
+        for mid in mids:
+            got = aliases.get(mid, {}).get("family")
+            if got != fam:
+                out.append(f"{key}: {mid} has alias family {got!r}, want {fam!r}")
+    return out
+
+
+def _real():
     aliases = json.loads((SKILL / "model_aliases.json").read_text())
     reg = registry.load(SKILL / "sources.json")
+    return reg, aliases
+
+
+def test_every_note_model_has_an_alias_entry():
+    reg, aliases = _real()
     ids = registry.note_ids_by_key(SKILL / "targets", reg)
-    for key, e in reg.items():
-        if e["kind"] == "family":
-            for mid in ids.get(key, []):
-                assert aliases.get(mid, {}).get("family") == key, mid
-    media = {"nano-banana": "gemini", "google-video": "gemini", "gpt-image": "openai", "sora": "openai"}
-    for key, fam in media.items():
-        for mid in ids[key]:
-            assert aliases.get(mid, {}).get("family") == fam, mid
+    assert alias_problems(reg, ids, aliases) == []
+    # Both lists name real non-family targets, so a rename can't leave a dead entry behind.
+    for key in list(MEDIA_FAMILY) + sorted(NO_ALIAS_TARGETS):
+        assert key in reg and reg[key]["kind"] != "family", key
+
+
+def test_alias_check_catches_a_made_up_model_name():
+    reg, aliases = _real()
+    fake = "gemini-4-carbon-and-neon"
+    assert fake not in aliases
+    with tempfile.TemporaryDirectory() as d:
+        shutil.copytree(SKILL / "targets", Path(d) / "targets")
+        p = Path(d) / "targets" / "gemini.md"
+        p.write_text(p.read_text(encoding="utf-8") + f"\n## {fake}\nPlanted.\n", encoding="utf-8")
+        ids = registry.note_ids_by_key(Path(d) / "targets", reg)
+    assert fake in ids["gemini"]
+    problems = alias_problems(reg, ids, aliases)
+    assert problems == [f"gemini: {fake} has alias family None, want 'gemini'"], problems
+
+
+def test_alias_check_fails_an_unlisted_target_with_model_blocks():
+    reg, aliases = _real()
+    reg = {**reg, "brand-new-tool": {"kind": "tool"}}
+    with tempfile.TemporaryDirectory() as d:
+        shutil.copytree(SKILL / "targets", Path(d) / "targets")
+        (Path(d) / "targets" / "brand-new-tool.md").write_text(
+            "---\nlast_verified: 2026-12-01\n---\n\n## All models\nx\n\n## new-model-1\ny\n",
+            encoding="utf-8")
+        ids = registry.note_ids_by_key(Path(d) / "targets", reg)
+    assert ids["brand-new-tool"] == ["new-model-1"]
+    problems = alias_problems(reg, ids, aliases)
+    assert problems == ["brand-new-tool: has model blocks but is in neither MEDIA_FAMILY "
+                        "nor NO_ALIAS_TARGETS"], problems
 
 
 def test_seed_maps_previews_dated_rows_and_router_suffixes():

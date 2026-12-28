@@ -230,6 +230,37 @@ def test_relay_keeps_fences_through_the_hand_back_frame():
     assert "keep every ``` fence line, at the left margin" in body
 
 
+def test_quick_mode_always_asks_one_round_for_several_targets_or_a_reusable_tool():
+    """PG-2: these requests looked covered, so the skill asked nothing and guessed the gaps."""
+    interview = " ".join(_section((SKILL / "SKILL.md").read_text(), "5. Interview").split())
+    # The skip line must carve out the always-ask requests, or the two rules contradict.
+    assert ("If none are, and the request is not one that always gets a round (below), "
+            "skip the interview") in interview
+    assert "**Always ask one round** in quick mode, even if every slot looks covered" in interview
+    rule = interview.split("**Always ask one round**", 1)[1].split("How to ask:", 1)[0]
+    assert "names two or more targets" in rule
+    assert "asks for something reusable, such as a tool, an assistant or standing instructions" in rule
+    # A request for no questions still wins, and the round keeps its size.
+    assert "**skip** still wins, whether it comes from the person's words or the config" in rule
+    assert "The limit of 4 questions holds" in rule
+    assert "Never ask what the person already said" in interview
+
+
+def test_always_ask_round_settles_the_product_when_only_a_provider_is_named():
+    interview = " ".join(_section((SKILL / "SKILL.md").read_text(), "5. Interview").split())
+    rule = interview.split("**Product question.**", 1)[1].split("How to ask:", 1)[0]
+    assert "names a provider but not the product" in rule
+    assert "the chat app or the coding agent (for example ChatGPT or Codex)" in rule
+    assert "one question covering every such provider where possible" in rule
+    # Model options depend on the product, so a different pick needs a fresh --suggest.
+    assert "run `--suggest` again" in rule
+
+
+def test_writer_agent_runs_in_the_foreground():
+    write = " ".join(_section((SKILL / "SKILL.md").read_text(), "6. Write").split())
+    assert "in the foreground (wait for its result; never run it in the background)" in write
+
+
 def test_scoreboard_workflow_is_guarded_pinned_and_never_pushes_main():
     """No YAML parser in the stdlib, so check the workflow's text. Skipped outside the repo."""
     wf = SKILL.parents[2] / ".github" / "workflows"
@@ -398,3 +429,51 @@ def test_the_documented_host_list_is_exactly_the_sources_json_hosts():
         listed = text[text.index("full set of hosts"):]
         listed = listed[:listed.index(". ")]
         assert set(re.findall(r"`([a-z0-9.-]+\.[a-z]+)`", listed)) == hosts, p.name
+
+
+def test_named_app_features_are_checked_live_before_the_interview():
+    """PG-3: a run told the person to build a Gem after Gemini had moved to Skills."""
+    gaps = " ".join(_section((SKILL / "SKILL.md").read_text(), "4. Find the gaps").split())
+    assert "Gems, GPTs, skills" in gaps and "memory mode" in gaps
+    assert "wants something reusable in a chat app" in gaps
+    assert "on the vendor's own help pages" in gaps and "Never rely on memory or the notes" in gaps
+    assert "with only the product and feature names in the query" in gaps
+    # A changed or unconfirmed feature is a question, never a caveat after the prompt.
+    assert "Renamed, replaced or retired: ask in the first round" in gaps
+    assert "Not confirmed (offline, no web tool" in gaps
+    assert "**skip** still asks nothing" in gaps
+    skill = " ".join((SKILL / "SKILL.md").read_text().split())
+    assert skill.count("Do step 4's two checks") == 2   # port and autopsy
+    # A live run in port mode searched the web before it read `offline`, so settings come first.
+    first = " ".join(_section((SKILL / "SKILL.md").read_text(), "1. Read the settings").split())
+    assert "Before any web search, fetch or question, run this as its own command" in first
+    # One script call: reading the variable in the shell needs approval, and a run then gave up on lookups.
+    assert "guidance.py' --settings" in first
+    assert "`PROMPTGREMLIN_OFFLINE`" in first and "never send a web call alongside it" in first
+    assert "use no web tool at all" in first
+    assert "in port and autopsy too: offline means no lookup" in gaps
+    assert "Features: <" in skill
+    writer = " ".join((SKILL / "writer.md").read_text().split())
+    assert "only when the brief's `Features:` line shows it as current" in writer
+
+
+def test_a_target_with_no_notes_is_a_question_not_a_guess():
+    gaps = " ".join(_section((SKILL / "SKILL.md").read_text(), "4. Find the gaps").split())
+    assert "neither a key nor an alias in `sources.json`, don't swap in the closest one. Ask" in gaps
+    writer = " ".join((SKILL / "writer.md").read_text().split())
+    assert "never pick the closest one" in writer and "Pick the closest" not in writer
+    assert "write no prompt and reply only with one question" in writer
+
+
+def test_reply_opens_with_what_was_checked():
+    contract = " ".join(_section((SKILL / "writer.md").read_text(), "5. Output contract").split())
+    assert contract.index("`Checked: promptgremlin <version>") < contract.index("1. **The prompt(s)**")
+    for mode in ("port", "autopsy"):
+        assert "`Checked:` line" in (SKILL / "modes" / f"{mode}.md").read_text(), mode
+
+
+def test_writer_opens_the_mode_file_for_port_and_autopsy():
+    """Nothing told the writer to, so an autopsy came back as a rewritten prompt."""
+    writer = " ".join((SKILL / "writer.md").read_text().split())
+    assert "When the brief's Mode is `port` or `autopsy`, also read `modes/<mode>.md`" in writer
+    assert "never rewrites it unasked" in writer

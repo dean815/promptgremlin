@@ -2,6 +2,7 @@
 """Current prompting guidance for one target, with freshness flags.
 
     guidance.py --target <name> [--model <id>] [--offline]
+    guidance.py --settings
     guidance.py --lineup [--offline]
     guidance.py --check-all [--offline]
     guidance.py --refresh <target> [--commit] [--offline]
@@ -144,6 +145,8 @@ def main(argv=None):
     ap.add_argument("--offline", action="store_true",
                     help="cache and bundled data only, no network; PROMPTGREMLIN_OFFLINE=1 or the "
                          "config's \"offline\": true does the same for every run")
+    ap.add_argument("--settings", action="store_true",
+                    help="print whether offline is on (config or environment) and the config; no network")
     ap.add_argument("--lineup", action="store_true", help="print every family's current models")
     ap.add_argument("--check-all", action="store_true", help="freshness report for every target")
     ap.add_argument("--refresh", metavar="TARGET", help="print full watched text for rewriting notes")
@@ -158,7 +161,12 @@ def main(argv=None):
                     help="what the generator starts from: image means editing one (image) or a start frame (video)")
     ap.add_argument("--surface", choices=("api", "plan", "tool"), default="api")
     a = ap.parse_args(argv)
-    a.offline = offline_reason(a.offline) is not None
+    reason = offline_reason(a.offline)
+    a.offline = reason is not None
+    if a.settings:
+        print(f"offline: {f'yes ({reason})' if reason else 'no'}\nconfig: "
+              + (json.dumps(_config()) if CONFIG.exists() else "none"))
+        return 0
     ctx = make_ctx(a.offline)
 
     if a.suggest:

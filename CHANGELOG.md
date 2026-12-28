@@ -1,5 +1,29 @@
 # Changelog
 
+## 3.6.0
+
+The interview:
+- Quick mode always asks one round when a request names two or more targets, or wants something
+  reusable (a tool, an assistant, standing instructions), even if every detail looks covered.
+  Those requests used to be written from guessed defaults. "Just write it" and the `interview`
+  setting still skip the questions.
+- When a request names a provider but not the product, that round asks which one you mean: the
+  chat app or the coding agent (for example ChatGPT or Codex).
+- Named app features (Gems, projects, memory modes) are looked up on the vendor's help pages before
+  the questions, with Claude's own web tool. A renamed or retired one becomes the first question.
+- A tool with no notes gets a question. The closest supported tool is no longer picked for you.
+- Every reply opens with a `Checked:` line: version, notes date, what changed, and each feature's result.
+- Settings are read before anything else, so offline and "no questions" hold in every mode.
+  `guidance.py --settings` prints them.
+- Port and autopsy always follow their own instructions; an autopsy could come back as a rewrite.
+
+Notes refresh: Claude Code and Codex, checked against the vendors' pages of 2026-12-23.
+
+Tests:
+- Model names in the notes are checked against `model_aliases.json` and a made-up name fails, except
+  for Midjourney, Runway, ElevenLabs and Jev, which have no entries there. A new target must be covered
+  or listed as exempt.
+
 ## 3.5.1
 
 New model notes, checked against the vendors' pages of 2026-12-22:

@@ -1,5 +1,6 @@
 """Build the per-target briefing, the all-targets freshness report, and refresh output."""
 import datetime as dt
+import json
 import re
 from pathlib import Path
 from typing import NamedTuple
@@ -10,6 +11,7 @@ from . import notes as N
 from . import registry as R
 from . import sections as S
 
+PLUGIN = Path(__file__).resolve().parents[4]
 CHANGED_CAP = 1500   # per changed section, at most
 # OUTPUT_BUDGET is a hard cap on the briefing. The header, FLAGS line and notes parts always print
 # in full; if they alone exceed it, the budget only governs the changed-section block (which then
@@ -330,10 +332,24 @@ def _changed_block(key, c, base):
     return "\n\n".join(parts)
 
 
+def installed_version():
+    """This copy's version from plugin.json, or "unknown" (the claude.ai zip ships without it)."""
+    try:
+        return json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())["version"]
+    except (OSError, ValueError, KeyError):
+        return "unknown"
+
+
+def _notes_date(key, ctx):
+    path = ctx.notes_dir / f"{key}.md"
+    return (N.load(path).meta.get("last_verified") if path.exists() else None) or "none"
+
+
 def target_report(key, model, ctx):
     c = _collect(key, model, ctx)
     lines = [f"<!-- promptgremlin | target={key} | model={c.chosen or '-'} | "
-             f"flagship={c.flagship or '-'} | {_state_summary(c.states)}"
+             f"flagship={c.flagship or '-'} | {_state_summary(c.states)} | "
+             f"version={installed_version()} | notes={_notes_date(key, ctx)}"
              f"{' | offline' if ctx.offline else ''} -->"]
     if c.flags:
         lines.append("FLAGS: " + "; ".join(c.flags))

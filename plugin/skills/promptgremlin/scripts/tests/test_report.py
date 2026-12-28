@@ -1,4 +1,5 @@
 import datetime as dt
+import re
 import tempfile
 from pathlib import Path
 
@@ -66,6 +67,8 @@ def test_flags_new_retired_and_unfingerprinted_drift():
     assert "opus delta" in text and "old model rule" not in text
     assert "use /effort" in text and "Say it." in text
     assert "live 2026-10-01 09:00" in text
+    # The writer's Checked line is built from these two.
+    assert re.search(r"\| version=(\d+\.\d+\.\d+|unknown) \| notes=\d{4}-\d\d-\d\d", text), text[:300]
 
 
 def test_commit_makes_next_run_clean_and_archives_retired():
@@ -748,3 +751,16 @@ def test_a_source_is_watched_only_up_to_its_until_heading():
         assert any(f.startswith("DRIFT new cc") for f in flags), flags
     finally:
         PAGES[BP_URL] = "## Be clear\nSay it."
+
+
+def test_installed_version_is_the_manifest_version_or_unknown():
+    import json
+    manifest = report.PLUGIN / ".claude-plugin" / "plugin.json"
+    if (Path(__file__).resolve().parents[4] / "README.md").is_file():   # not the claude.ai zip
+        assert report.installed_version() == json.loads(manifest.read_text())["version"]
+    keep = report.PLUGIN
+    try:
+        report.PLUGIN = Path("/nonexistent")
+        assert report.installed_version() == "unknown"
+    finally:
+        report.PLUGIN = keep

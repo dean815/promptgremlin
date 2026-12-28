@@ -1864,14 +1864,14 @@
     "fingerprints": {
       "best-practices": {
         "sections": {
-          "Deterministic and non-deterministic instructions": "sha256:23eaa0b6dda6747e",
-          "Tell Claude what it can't see": "sha256:abdca81bd7de5e34",
-          "Give Claude a check to run": "sha256:618702d8466a2146",
-          "Enforce the rules that can't have exceptions": "sha256:a59ffa8fc1e6a642",
-          "Change a default": "sha256:166352c9608d691f",
-          "Steer the session": "sha256:12785583f16ecc83",
-          "Let Claude run without you": "sha256:2d3c4f5812e41c28",
-          "What you can stop doing": "sha256:23ae839a1a311a3c",
+          "Deterministic and non-deterministic instructions": "sha256:50ef8ba34c9f99af",
+          "Tell Claude what it can't see": "sha256:80293e59fd9e111c",
+          "Give Claude a check to run": "sha256:4798baf015c3792c",
+          "Enforce the rules that can't have exceptions": "sha256:1d2dea22c8ac68fa",
+          "Change a default": "sha256:b3b0a04272050bd5",
+          "Steer the session": "sha256:031554a7d64cbd88",
+          "Let Claude run without you": "sha256:d5dca4dca70fc126",
+          "What you can stop doing": "sha256:8b9210a6893ff1ff",
           "Related resources": "sha256:75adccc3e237099b"
         },
         "headings": [
@@ -1977,9 +1977,9 @@
           "Make the result ready to use": "sha256:f3e884157f358fec",
           "Improve the result with follow-up messages": "sha256:6c8c012d7c9fabfa",
           "Put the pieces together": "sha256:639fb66f33208b99",
-          "Use voice dictation": "sha256:5e440d7e9394a55a",
-          "Prompting examples for Chat": "sha256:efda6a4f1831a5f8",
-          "Prompting for ChatGPT Work": "sha256:9d7b130ec1ae6819",
+          "Use voice dictation": "sha256:b384b7a658751371",
+          "Ask for a quick answer": "sha256:e146cc13b686d6b3",
+          "Give ChatGPT a multi-step task": "sha256:9a16d3d6b92efd9f",
           "Prompting Codex": "sha256:d8c7a7cefbf83386"
         },
         "headings": [
@@ -1995,13 +1995,13 @@
           "Steering and queuing",
           "Put the pieces together",
           "Use voice dictation",
-          "Prompting examples for Chat",
+          "Ask for a quick answer",
           "Understand a topic",
           "Draft and refine writing",
           "Compare options",
           "Make a practical plan",
-          "Prompting for ChatGPT Work",
-          "Use ChatGPT Work efficiently",
+          "Give ChatGPT a multi-step task",
+          "Scope the task",
           "Turn source material into finished files",
           "Research a decision",
           "Coordinate a launch",
@@ -2020,32 +2020,27 @@
       },
       "codex-models": {
         "sections": {
-          "Recommended Starter Prompt": "sha256:a52bfbac03d0b634",
-          "Mid-Rollout User Updates": "sha256:6d4d2e53e3e5a2ec",
-          "Using agents.md": "sha256:74656b4d39fb6963",
-          "Dedicated terminal-wrapping tools": "sha256:395d942a26e9231c",
-          "Other Custom Tools (web search, semantic search, memory, etc.)": "sha256:638e0f4d013e7ae1",
-          "Parallel Tool Calling": "sha256:11d1eae6dcb6c2ca",
-          "Tool Response Truncation": "sha256:e18b4b77c8ff4018",
-          "New features in GPT-5.3 Codex": "sha256:2256cf78be7e9ddb"
+          "Getting started": "sha256:230f0467c37f51e0",
+          "Prompting": "sha256:239d768e952fe36e",
+          "Tools": "sha256:d49885ac7af04b48",
+          "Running a longer task": "sha256:5fb7ae2b6f86f3ae",
+          "Troubleshooting and improving the prompt": "sha256:1980222959b9393d"
         },
         "headings": [
-          "Recommended Starter Prompt",
-          "Mid-Rollout User Updates",
-          "Using agents.md",
-          "Apply\\_patch",
-          "Shell\\_command",
-          "Update Plan",
-          "View\\_image",
-          "Dedicated terminal-wrapping tools",
-          "Other Custom Tools (web search, semantic search, memory, etc.)",
-          "Parallel Tool Calling",
-          "Tool Response Truncation",
-          "New features in GPT-5.3 Codex",
-          "Preamble messages",
+          "Getting started",
+          "Prompting",
+          "Recommended starter prompt",
+          "Using AGENTS.md",
+          "Tools",
+          "Apply patch",
+          "Custom tools",
+          "Run the comparison",
+          "Running a longer task",
+          "Parallel tool calling",
+          "Tool response truncation",
           "Phase",
-          "Preambles & Personality",
-          "Troubleshooting & Metaprompting"
+          "Compaction",
+          "Troubleshooting and improving the prompt"
         ]
       }
     }

@@ -180,12 +180,14 @@ whatever web tool is available, or to the bundled notes alone.
 
 Full details: [PRIVACY.md](https://github.com/dean815/promptgremlin/blob/main/PRIVACY.md).
 
-- **What is sent.** Plain HTTPS GET requests that carry only the page address
+- **What is sent.** The bundled script makes all of the plugin's own requests:
+  plain HTTPS GETs that carry only the page address
   and the user agent
-  `promptgremlin/3.5 (+https://github.com/dean815/promptgremlin)`. It does not
+  `promptgremlin/3.6 (+https://github.com/dean815/promptgremlin)`. It does not
   pretend to be a browser. Nothing you write, and no task type, target or
-  account detail, is sent anywhere.
-- **Which hosts.** Only these, and only the ones the run needs:
+  account detail, is sent by it. The one lookup it doesn't make is the app
+  feature check below.
+- **Which hosts.** The script contacts only these, and only the ones the run needs:
   - Guidance pages for the target in use (and any target its notes point to),
     listed per target in
     [`sources.json`](https://github.com/dean815/promptgremlin/blob/main/plugin/skills/promptgremlin/sources.json).
@@ -213,6 +215,9 @@ Full details: [PRIVACY.md](https://github.com/dean815/promptgremlin/blob/main/PR
   - Only https addresses on the hosts above are fetched. If a site redirects a
     page, the request follows the redirect only to an https address on one of
     those hosts; any other redirect is refused.
+- **App feature check.** When a request involves a named app feature (a custom
+  assistant, a project, a memory mode), Claude looks it up with its own web
+  tool, using only the product and feature names. Offline mode turns this off.
 - **Cache.** Responses are cached in `~/.cache/promptgremlin` for 24 hours
   (override with `PROMPTGREMLIN_CACHE`). The briefing header labels each state:
   `live` (fetched this run), `cached` (under 24 hours old, no request made),

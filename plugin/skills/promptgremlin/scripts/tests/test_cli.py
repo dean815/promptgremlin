@@ -36,3 +36,29 @@ def test_refresh_commit_without_notes_exits_2_before_fetch():
     # No notes file for y
     guidance.SKILL_DIR = d
     assert guidance.main(["--refresh", "y", "--commit", "--offline"]) == 2
+
+
+def test_settings_reports_offline_from_the_config_or_the_environment():
+    import contextlib, io, os
+    keep, env = guidance.CONFIG, os.environ.pop("PROMPTGREMLIN_OFFLINE", None)
+
+    def run():
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            assert guidance.main(["--settings"]) == 0
+        return out.getvalue()
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            guidance.CONFIG = Path(d) / "config.json"
+            assert run() == "offline: no\nconfig: none\n"
+            os.environ["PROMPTGREMLIN_OFFLINE"] = "1"
+            assert run().startswith("offline: yes (PROMPTGREMLIN_OFFLINE)")
+            del os.environ["PROMPTGREMLIN_OFFLINE"]
+            guidance.CONFIG.write_text('{"offline": true, "interview": "skip"}')
+            text = run()
+            assert text.startswith("offline: yes (config offline)") and '"interview": "skip"' in text
+    finally:
+        guidance.CONFIG = keep
+        os.environ.pop("PROMPTGREMLIN_OFFLINE", None)
+        if env is not None:
+            os.environ["PROMPTGREMLIN_OFFLINE"] = env
