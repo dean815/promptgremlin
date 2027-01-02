@@ -1,15 +1,15 @@
 {
  "version": 1,
- "built_at": "2027-01-01T13:56:20Z",
+ "built_at": "2027-01-02T12:37:05Z",
  "sources": {
   "lmarena": {
    "licence": "CC BY 4.0",
    "published": {"text": "2026-12-28", "webdev": "2026-12-29", "agent": "2026-12-28", "search": "2026-11-19", "document": "2026-12-28", "text_to_image": "2026-12-29", "image_edit": "2026-12-29", "text_to_video": "2026-12-22", "image_to_video": "2026-12-22"}
   },
-  "epoch": {"licence": "CC BY 4.0", "zip_built": "2027-01-01"},
+  "epoch": {"licence": "CC BY 4.0", "zip_built": "2027-01-02"},
   "models.dev": {"licence": "MIT"},
   "litellm": {"licence": "MIT"},
-  "openrouter": {"fetched": "2027-01-01"},
+  "openrouter": {"fetched": "2027-01-02"},
   "livebench": {"release": "20261216", "base": "https://livebench.ai/data/"}
  },
  "boards": {
@@ -3303,7 +3303,6 @@
   "UNMAPPED lmarena:image_to_video Seedance 1.5 Pro @1307",
   "UNMAPPED lmarena:image_to_video PixVerse V5.6 @1298",
   "PRICE-MISMATCH glm-5-4",
-  "PRICE-MISMATCH gemini-3-7-flash",
   "PRICE-MISMATCH glm-5-3",
   "PRICE-MISMATCH glm-5-3-flash",
   "PRICE-MISMATCH glm-5-3-flashx",
